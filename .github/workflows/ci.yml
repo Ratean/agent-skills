@@ -13,8 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The README promises Python 3.9+: test the oldest supported and the latest release.
-        python-version: ["3.9", "3.x"]
+        # The README promises Python 3.9+; hosted runners no longer ship 3.9, so test the oldest they offer and the latest.
+        python-version: ["3.10", "3.x"]
     name: checks (Python ${{ matrix.python-version }})
     steps:
       - uses: actions/checkout@v7
