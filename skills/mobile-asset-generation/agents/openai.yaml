@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mobile Asset Generation"
+  short_description: "Create KMP mobile visual assets safely"
+  default_prompt: "Use $mobile-asset-generation to create and package approved visual assets for an Android and iOS KMP project."

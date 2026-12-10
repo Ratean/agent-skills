@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mobile Code Review"
+  short_description: "Review KMP and Compose mobile changes"
+  default_prompt: "Use $mobile-code-review to review Kotlin Multiplatform and Compose mobile changes for correctness and regressions."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kotlin Multiplatform Tests"
+  short_description: "Test shared and platform KMP behavior"
+  default_prompt: "Use $kotlin-multiplatform-test to add focused tests for an approved Kotlin Multiplatform mobile change."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kotlin Multiplatform Development"
+  short_description: "Build KMP and Compose mobile features"
+  default_prompt: "Use $kotlin-multiplatform-development to implement an approved Kotlin Multiplatform mobile feature."

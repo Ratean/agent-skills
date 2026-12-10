@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Specs"
+  short_description: "Grill, specify, and plan features in one HTML file"
+  default_prompt: "Use $spec to inspect the repository, select the backend, web, or mobile profiles it needs, persist the requirements and test-case grill in spec.html, and draft the specification in the configured languages after shared-understanding confirmation. Include only tabs relevant to the confirmed scope."

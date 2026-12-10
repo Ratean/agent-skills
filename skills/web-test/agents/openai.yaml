@@ -1,0 +1,5 @@
+interface:
+  display_name: "Web Test"
+  short_description: "Build focused reliable web test coverage"
+  brand_color: "#7C3AED"
+  default_prompt: "Use $web-test to add focused tests for an approved web change."

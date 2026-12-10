@@ -1,0 +1,1528 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-kind="ticket" data-languages="en ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Повторный запрос экспорта отчёта | Описание задачи</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23126655'/%3E%3Cpath d='M10 8h12v16H10zM13 13h6m-6 4h6m-6 4h4' fill='none' stroke='white' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f6f4; --paper: #fff; --well: #eef3f0;
+      --ink: #1b2824; --muted: #51645d; --line: #d9e3de; --strong-line: #a9bdb3;
+      --accent: #126655; --accent-soft: #e5f2ec; --on-accent: #fff; --focus: #007760;
+      --amber: #794b12; --amber-soft: #fff2dc;
+      --highlight: #9a6d00;
+      --blue: #234c75; --blue-soft: #e8f0fa;
+      --red: #91383f; --red-soft: #faedef;
+      --graph-line: #63796e;
+      --code: #1c3029; --code-bg: #f3f6f4;
+      --sun: #c47a00; --moon: #5563c9;
+      --shadow: 0 1px 2px rgb(27 40 36 / .05), 0 8px 22px -12px rgb(27 40 36 / .16);
+      --lift: 0 1px 2px rgb(27 40 36 / .16), 0 2px 6px -1px rgb(27 40 36 / .1);
+      --radius: 14px; --radius-s: 9px;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+      --bar: 3.75rem;
+      --gutter: 2rem;
+      font-size: 16px;
+      scroll-padding-top: calc(var(--bar) + 1.25rem);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #141b1a; --paper: #1b2422; --well: #232d2b;
+      --ink: #e9f3ef; --muted: #acbfb7; --line: #33423d; --strong-line: #637970;
+      --accent: #8cddc2; --accent-soft: #263d35; --on-accent: #10201b; --focus: #93e6ce;
+      --amber: #f2c47d; --amber-soft: #3d3121;
+      --highlight: #f5d34a;
+      --blue: #abcaf0; --blue-soft: #29384a;
+      --red: #f0a9b1; --red-soft: #422b30;
+      --graph-line: #859e94;
+      --code: #d9eee6; --code-bg: #151e1c;
+      --sun: #f3c063; --moon: #b3bdff;
+      --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 10px 24px -14px rgb(0 0 0 / .55);
+      --lift: 0 1px 2px rgb(0 0 0 / .45), 0 2px 6px -1px rgb(0 0 0 / .35);
+    }
+    *, *::before, *::after { box-sizing: border-box; letter-spacing: 0; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.55 var(--sans); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a { color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: .13em; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    p, li, dd, td, th, h1, h2, h3, h4 { overflow-wrap: anywhere; }
+    p { margin: 0 0 .8rem; }
+    p:last-child { margin-bottom: 0; }
+    h1, h2, h3, h4 { margin: 0; line-height: 1.19; text-wrap: balance; }
+    h1 { font-size: 2.2rem; font-weight: 760; letter-spacing: -.018em; }
+    h2 { font-size: 1.55rem; font-weight: 730; letter-spacing: -.012em; }
+    h3 { font-size: 1.18rem; font-weight: 720; }
+    h4 { font-size: 1rem; font-weight: 700; }
+    code { font: .86em/1.55 var(--mono); color: var(--code); }
+    :not(pre) > code { overflow-wrap: anywhere; }
+    pre { margin: .45rem 0 0; padding: .9rem 1.05rem; overflow: auto; border-radius: var(--radius-s); border: 1px solid var(--line); background: var(--code-bg); font-size: .92rem; }
+    pre code { display: block; min-width: max-content; }
+    .json-legend { display: flex; flex-wrap: wrap; gap: .35rem; margin: .45rem 0 0; }
+    .json-legend:empty { display: none; }
+    .json-line { display: block; }
+    .json-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .json-side { min-width: 0; }
+    .json-side-title { margin: .45rem 0 0; font-size: .82rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    @media (max-width: 900px) { .json-compare { grid-template-columns: 1fr; } }
+    .json-line.change-new, .json-line.change-changed { color: var(--highlight); }
+    .json-line.change-removed { color: var(--red); text-decoration: line-through; }
+    .json-legend .pill.change-new, .json-legend .pill.change-changed { background: transparent; color: var(--highlight); border: 1px solid currentColor; }
+    ul, ol { margin: .45rem 0 .75rem; padding-inline-start: 1.3rem; }
+    li + li { margin-top: .28rem; }
+    li::marker { color: var(--strong-line); }
+    figure { margin: 0; }
+    .shell { width: 100%; padding-inline: var(--gutter); }
+    .skip { position: fixed; top: .5rem; left: .8rem; z-index: 9; background: var(--paper); padding: .5rem .7rem; border-radius: var(--radius-s); box-shadow: var(--shadow); transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    .toolbar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 86%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); }
+    .toolbar-inner { min-height: var(--bar); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.25rem; }
+    .identity, .controls { display: flex; align-items: center; }
+    .identity { gap: .65rem; font-size: .88rem; font-weight: 720; min-width: 0; overflow-wrap: anywhere; }
+    .identity > svg { flex: none; width: 2rem; height: 2rem; padding: .43rem; border-radius: 9px; color: var(--on-accent); background: var(--accent); }
+    .identity .family { padding: .08rem .55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .74rem; font-weight: 660; }
+    .controls { gap: .6rem; flex: none; }
+    .lang-switch { grid-template-columns: repeat(var(--lang-count, 2), 1fr); }
+    .lang-switch .switch-thumb { width: calc((100% - 6px) / var(--lang-count, 2)); transform: translateX(calc(100% * var(--lang-index, 0))); }
+    .theme-switch { grid-template-columns: 1fr 1fr; }
+    .lang-switch, .theme-switch { position: relative; display: inline-grid; align-items: center; height: 2.2rem; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--well); }
+    .switch-thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--paper); box-shadow: var(--lift); pointer-events: none; transition: transform .34s cubic-bezier(.34, 1.3, .5, 1); }
+    :root[data-theme="dark"] .switch-thumb { background: color-mix(in srgb, var(--ink) 17%, var(--well)); }
+    :root[data-theme="dark"] .theme-switch .switch-thumb { transform: translateX(100%); }
+    .lang-switch button { position: relative; z-index: 1; min-width: 2.6rem; height: 100%; padding: 0 .55rem; border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: .76rem; font-weight: 740; letter-spacing: .05em; transition: color .2s; }
+    .lang-switch button:hover { color: var(--ink); }
+    .lang-switch button[aria-pressed="true"] { color: var(--accent); }
+    .theme-switch { width: 4.5rem; color: var(--muted); }
+    .theme-switch:hover { border-color: var(--strong-line); }
+    .theme-switch .icon { position: relative; z-index: 1; justify-self: center; width: 1.08rem; height: 1.08rem; transform: scale(.88); transition: color .25s, transform .5s cubic-bezier(.34, 1.3, .5, 1); }
+    :root[data-theme="light"] .theme-switch .icon:first-of-type { color: var(--sun); transform: rotate(90deg); }
+    :root[data-theme="dark"] .theme-switch .icon:last-of-type { color: var(--moon); transform: rotate(-16deg); }
+    .icon { width: 1.14rem; height: 1.14rem; flex: none; display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .intro { position: relative; isolation: isolate; overflow: clip; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .intro::before, .intro::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+    .intro::before { background: radial-gradient(54rem 20rem at 0% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 72%), radial-gradient(40rem 16rem at 100% 100%, color-mix(in srgb, var(--blue) 11%, transparent), transparent 70%); }
+    .intro::after { background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.3px); background-size: 18px 18px; -webkit-mask-image: linear-gradient(100deg, transparent 58%, #000); mask-image: linear-gradient(100deg, transparent 58%, #000); }
+    .intro-inner { padding-block: 2rem 1.75rem; }
+    .intro-line, .tokens { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .55rem; }
+    .intro-line > .mono { padding: .14rem .5rem; border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent); border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+    .intro h1 { margin-block: .7rem .5rem; }
+    .intro p { font-size: 1.04rem; }
+    .intro p, .panel-heading p { color: var(--muted); }
+    .mono { color: var(--muted); font: .78rem/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+    strong > .mono { color: var(--accent); font-weight: 700; }
+    .pill { display: inline-flex; width: fit-content; align-items: center; min-height: 1.45rem; padding: .1rem .58rem; border-radius: 999px; background: var(--well); color: var(--muted); font-size: .76rem; font-weight: 680; line-height: 1.25; }
+    .pill.teal { background: var(--accent-soft); color: var(--accent); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); }
+    .pill.blue { background: var(--blue-soft); color: var(--blue); }
+    .meta { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.15rem 0 0; }
+    .meta div { display: flex; align-items: baseline; gap: .45rem; padding: .3rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+    .meta dt { color: var(--muted); font-size: .77rem; font-weight: 600; }
+    .meta dd { margin: 0; font-size: .85rem; font-weight: 680; }
+    .tablist { display: flex; align-items: center; gap: .2rem; min-width: 0; padding-block: .35rem; overflow-x: auto; scrollbar-width: none; }
+    .tablist button { flex: none; height: 2.2rem; padding: 0 .9rem; border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: .9rem; font-weight: 660; white-space: nowrap; transition: background-color .18s, color .18s; }
+    .tablist button:hover { color: var(--ink); background: var(--well); }
+    .tablist button[aria-selected="true"] { color: var(--accent); background: var(--accent-soft); }
+    .tablist button:focus-visible { outline-offset: -2px; }
+    .pane { padding-block: 1.75rem 3.7rem; }
+    .reader { min-width: 0; }
+    .panel-heading { margin-bottom: 1.15rem; }
+    .panel-heading p { margin-top: .4rem; }
+    .index { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; margin-bottom: 1.1rem; }
+    .index-title { color: var(--muted); font-size: .7rem; font-weight: 740; letter-spacing: .07em; text-transform: uppercase; }
+    .index ul { display: flex; flex-wrap: wrap; gap: .35rem; min-width: 0; list-style: none; padding: 0; margin: 0; }
+    .index li + li { margin: 0; }
+    .index a { display: block; padding: .24rem .72rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: .85rem; text-decoration: none; transition: background-color .18s, border-color .18s, color .18s; }
+    .index a:hover, .index a[aria-current="location"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .block { padding: 1.3rem 1.45rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+    .block + .block { margin-top: 1rem; }
+    .block > h3 { display: flex; align-items: center; gap: .6rem; margin-bottom: .75rem; }
+    .block > h3::before { content: ""; flex: none; width: .28rem; height: 1.05em; border-radius: 999px; background: var(--accent); }
+    .subheading { margin-block: 1.05rem .38rem; }
+    .muted { color: var(--muted); }
+    .small { font-size: .86rem; }
+    .note { margin-block: .8rem; padding: .75rem 1rem .75rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--well); box-shadow: inset 3px 0 var(--strong-line); }
+    .note.amber { border-color: color-mix(in srgb, var(--amber) 28%, var(--line)); background: var(--amber-soft); box-shadow: inset 3px 0 var(--amber); }
+    .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem; align-items: start; }
+    .split h4 { margin-bottom: .45rem; }
+    .refs { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin-block: .5rem .1rem; }
+    .ref { font: .77rem/1.55 var(--mono); font-weight: 650; white-space: nowrap; }
+    :is(.refs, .step-meta, .route, td) > .ref { padding: .04rem .45rem; border-radius: 5px; background: var(--accent-soft); font-size: .74rem; text-decoration: none; transition: background-color .15s, color .15s; }
+    :is(.refs, .step-meta, .route, td) > .ref:hover { background: var(--accent); color: var(--on-accent); }
+    .table-scroll { overflow: auto; max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius-s); margin-block: .7rem .9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .91rem; }
+    th, td { text-align: left; padding: .6rem .8rem; vertical-align: top; }
+    th { background: var(--well); border-bottom: 1px solid var(--line); color: var(--muted); font-size: .71rem; font-weight: 740; letter-spacing: .06em; text-transform: uppercase; }
+    tbody tr + tr { border-top: 1px solid var(--line); }
+    tbody tr:hover { background: color-mix(in srgb, var(--well) 60%, transparent); }
+    td p + p { margin-top: .35rem; }
+    td .refs { margin: 0; }
+    .diagram { background: var(--page); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 1rem 1rem .85rem; margin-block: .8rem 1rem; }
+    .diagram figcaption { margin-top: .7rem; font-size: .84rem; color: var(--muted); }
+    .diagram-flow { display: flex; align-items: stretch; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+    .diagram-flow li { display: flex; flex: 1 1 0; gap: .45rem; min-width: 0; align-items: stretch; margin: 0; }
+    .diagram-flow li:last-child { flex: 0 0 calc((100% - 5rem) / var(--nodes)); }
+    .node { display: flex; flex-direction: column; gap: .22rem; justify-content: center; width: 100%; min-width: 0; min-height: 5.15rem; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--paper); box-shadow: var(--lift); }
+    .node b { font-size: .9rem; line-height: 1.28; overflow-wrap: anywhere; }
+    .node .small { font-size: .77rem; overflow-wrap: anywhere; }
+    .node a:not(.ref) { font-weight: 700; }
+    .edge { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .06rem; min-width: 2.1rem; max-width: 4.5rem; color: var(--accent); text-align: center; font-size: .7rem; font-weight: 700; line-height: 1.16; }
+    .edge .icon { width: 1.22rem; height: 1.22rem; }
+    .graph { overflow: clip; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--paper); margin-block: .8rem 1rem; }
+    .graph-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem .8rem; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
+    .graph-tools { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--well); }
+    .graph-tools button { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; padding: 0; border: 0; border-radius: 999px; background: transparent; transition: background-color .15s, color .15s; }
+    .graph-tools button:hover { background: var(--paper); color: var(--accent); box-shadow: var(--lift); }
+    .graph-tools button:disabled { opacity: .5; cursor: default; }
+    .graph-tools output { width: 3.15rem; text-align: center; }
+    .graph-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .32rem .75rem; color: var(--muted); font-size: .78rem; }
+    .legend-item { display: inline-flex; align-items: center; gap: .32rem; }
+    .legend-mark { display: inline-block; width: .68rem; height: .68rem; border: 1px solid var(--accent); border-radius: 2px; background: var(--accent-soft); }
+    .legend-mark.decision { transform: rotate(45deg); border-color: var(--amber); background: var(--amber-soft); }
+    .legend-mark.failure { border-color: var(--red); background: var(--red-soft); }
+    .legend-mark.retry { width: 1.02rem; height: 0; border: 0; border-top: 2px dashed var(--blue); border-radius: 0; }
+    .graph-workspace { display: grid; min-width: 0; }
+    .graph-workspace.erd { grid-template-columns: minmax(0, 1fr) 19rem; background: var(--page); }
+    .graph-viewport { position: relative; width: 100%; min-width: 0; height: var(--diagram-height, 24rem); max-height: max(17rem, 76dvh); overflow: auto; overscroll-behavior-x: contain; cursor: grab; background: var(--page); background-image: radial-gradient(circle, var(--strong-line) 1px, transparent 1.3px); background-size: 22px 22px; }
+    .graph-viewport.is-panning { cursor: grabbing; user-select: none; }
+    .graph-extent { position: relative; margin-inline: auto; overflow: clip; }
+    .graph-scene { position: absolute; top: 0; left: 0; transform-origin: top left; }
+    .graph-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .graph-edge { fill: none; stroke: var(--graph-line); stroke-width: 1.65; stroke-linejoin: round; }
+    .graph-edge.failure { stroke: var(--red); }
+    .graph-edge.retry { stroke: var(--blue); stroke-dasharray: 5 4; }
+    .graph-edge.is-related { stroke: var(--accent); stroke-width: 2.55; }
+    .graph-edge.failure.is-related { stroke: var(--red); }
+    .graph-edge.retry.is-related { stroke: var(--blue); }
+    .graph-arrow { fill: var(--graph-line); }
+    .graph-arrow.failure { fill: var(--red); }
+    .graph-arrow.retry { fill: var(--blue); }
+    .graph-svg text { fill: var(--ink); stroke: var(--page); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; font: 720 12px var(--sans); }
+    .graph-svg text.failure { fill: var(--red); }
+    .graph-svg text.retry { fill: var(--blue); }
+    .map-node { position: absolute; display: grid; align-content: center; gap: 3px; text-align: left; padding: 7px 10px; border: 1px solid var(--strong-line); border-left: 3px solid var(--strong-line); border-radius: 9px; background: var(--paper); color: var(--ink); box-shadow: var(--lift); transition: box-shadow .15s, border-color .15s; }
+    .map-node .map-title { display: flex; align-items: start; gap: 6px; font-size: 15px; font-weight: 740; line-height: 1.19; overflow-wrap: anywhere; }
+    .map-node .map-hint { color: var(--muted); font-size: 12px; line-height: 1.23; overflow-wrap: anywhere; }
+    .map-node .icon { width: 15px; height: 15px; margin-top: 1px; }
+    .map-node.request { border-left-color: var(--blue); background: var(--blue-soft); }
+    .map-node.decision { border-left-color: var(--amber); background: var(--amber-soft); }
+    .map-node.decision .icon { color: var(--amber); }
+    .map-node.success { border-left-color: var(--accent); background: var(--accent-soft); }
+    .map-node.failure { border-left-color: var(--red); background: var(--red-soft); }
+    .map-node.retry { border-left-color: var(--blue); }
+    .map-node:hover, .map-node[aria-pressed="true"] { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 24%, transparent); }
+    .graph-inspector { min-width: 0; padding: .9rem 1rem 1rem; background: var(--paper); border-top: 1px solid var(--line); }
+    .graph-inspector p { margin: .35rem 0 .45rem; font-size: .91rem; }
+    .graph-inspector h4 { overflow-wrap: anywhere; }
+    .erd .graph-inspector { border-top: 0; border-left: 1px solid var(--line); }
+    .erd .graph-inspector p { font-size: .86rem; }
+    .inspector-kicker { display: flex; flex-wrap: wrap; gap: .28rem .48rem; align-items: center; margin-bottom: .35rem; }
+    .graph figcaption { border-top: 1px solid var(--line); padding: .55rem .8rem; color: var(--muted); font-size: .83rem; }
+    .erd-entity { position: absolute; background: var(--paper); border: 1px solid var(--strong-line); border-radius: 9px; overflow: hidden; box-shadow: var(--shadow); }
+    .erd-entity.is-inspected { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+    .erd-entity button { display: flex; align-items: center; text-align: left; width: 100%; border: 0; border-radius: 0; background: transparent; }
+    .erd-entity button:focus-visible { outline-offset: -2px; }
+    .erd-entity .erd-heading { align-items: start; flex-direction: column; justify-content: center; height: 47px; padding-inline: 9px; gap: 2px; border-bottom: 1px solid var(--line); background: var(--well); }
+    .erd-entity .erd-heading[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+    .erd-heading b { font: 740 13px var(--mono); }
+    .erd-heading .erd-status { font-size: 11px; line-height: 1.15; color: var(--muted); }
+    .erd-entity .erd-field { justify-content: space-between; gap: 4px; height: 30px; padding: 0 8px; font: 12px var(--mono); }
+    .erd-field + .erd-field { border-top: 1px solid var(--line); }
+    .erd-field :is(.erd-type, .erd-name) { white-space: nowrap; }
+    .erd-type { color: var(--muted); font-size: 10.5px; margin-left: auto; }
+    .erd-keys { display: inline-flex; gap: 2px; }
+    .db-key { display: inline-block; padding: 1px 3px; border-radius: 3px; background: var(--well); color: var(--muted); font: 700 10px/1.2 var(--mono); }
+    .db-key.pk { background: var(--accent-soft); color: var(--accent); }
+    .db-key.fk { background: var(--blue-soft); color: var(--blue); }
+    .db-key.uq { background: var(--amber-soft); color: var(--amber); }
+    .pill.change-new { background: var(--accent-soft); color: var(--accent); }
+    .pill.change-changed { background: var(--amber-soft); color: var(--amber); }
+    .pill.change-removed { background: var(--red-soft); color: var(--red); }
+    .erd-change { display: inline-grid; place-items: center; width: 15px; height: 15px; margin-right: 5px; border-radius: 4px; font: 700 12px/1 var(--mono); vertical-align: -2px; }
+    .erd-change.change-new { background: var(--accent); color: var(--on-accent); }
+    .erd-change.change-changed { background: var(--amber); color: var(--paper); }
+    .erd-change.change-removed { background: var(--red); color: var(--paper); }
+    .erd-entity.change-new { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+    .erd-entity.change-new .erd-heading { background: var(--accent-soft); }
+    .erd-entity.change-changed { border-color: var(--amber); box-shadow: 0 0 0 2px var(--amber), var(--shadow); }
+    .erd-entity.change-changed .erd-heading { background: var(--amber-soft); }
+    .erd-entity.change-removed { border-color: var(--red); border-style: dashed; box-shadow: 0 0 0 1px var(--red), var(--shadow); }
+    .erd-entity.change-removed .erd-heading { background: var(--red-soft); }
+    .erd-entity .erd-field.change-new { background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); }
+    .erd-entity .erd-field.change-changed { background: var(--amber-soft); box-shadow: inset 3px 0 var(--amber); }
+    .erd-entity .erd-field.change-removed { background: var(--red-soft); box-shadow: inset 3px 0 var(--red); }
+    .erd-entity .erd-field.change-removed .erd-name { text-decoration: line-through; }
+    .has-changes .erd-entity:not([class*="change-"]) { opacity: .55; }
+    .has-changes .erd-entity .erd-field:not([class*="change-"]) .erd-name,
+    .has-changes .erd-entity .erd-field:not([class*="change-"]) .erd-type { opacity: .6; }
+    .erd-link.change-new { stroke: var(--accent); }
+    .erd-link.change-removed { stroke: var(--red); stroke-dasharray: 5 4; }
+    .erd-context-note { color: var(--muted); font-size: 12px; }
+    .erd-field:hover, .erd-field[aria-pressed="true"], .erd-field.is-related { background: var(--blue-soft); }
+    .erd-field[aria-pressed="true"] { box-shadow: inset 3px 0 var(--accent); }
+    .erd-relation { position: absolute; z-index: 1; min-height: 26px; padding: 2px 6px; color: var(--blue); font: 700 11px var(--mono); border-radius: 999px; border: 1px solid var(--strong-line); background: var(--paper); white-space: nowrap; }
+    .erd-relation:hover, .erd-relation[aria-pressed="true"] { background: var(--blue-soft); border-color: var(--blue); }
+    .erd-link { fill: none; stroke: var(--blue); stroke-width: 1.7; stroke-linecap: round; }
+    .erd-link.is-related { stroke-width: 2.8; }
+    .erd-link.erd-dot { fill: var(--page); }
+    .erd-cardinality { fill: var(--blue) !important; }
+    .sql-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .65rem; margin: .45rem 0; }
+    .sql-tools button { display: inline-flex; align-items: center; gap: .42rem; min-height: 2.1rem; padding: .25rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: .82rem; font-weight: 660; transition: border-color .15s, color .15s; }
+    .sql-tools button:hover { color: var(--accent); border-color: var(--accent); }
+    .sql-tools .icon { width: .95rem; height: .95rem; }
+    .route { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .6rem; padding: .6rem .75rem; margin-block: .65rem; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--code-bg); }
+    .route code { font-size: .86rem; }
+    .route .ref { margin-left: auto; }
+    :is(#contracts, #contract) .index { display: none; }
+    :is(#contracts, #contract) .block { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+    .ticket-contracts { display: grid; grid-template-columns: minmax(11rem, 22%) minmax(0, 1fr); gap: 1.1rem; align-items: start; }
+    .ticket-contract-list { display: grid; position: sticky; top: calc(var(--bar) + 1rem); max-height: calc(100vh - var(--bar) - 2rem); overflow: auto; gap: .4rem; }
+    .ticket-contract-list a { display: block; min-width: 0; overflow-wrap: anywhere; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--paper); color: var(--muted); font-size: .85rem; font-weight: 600; line-height: 1.32; text-decoration: none; transition: border-color .15s, color .15s, background-color .15s; }
+    .ticket-contract-list a:hover { border-color: var(--strong-line); color: var(--ink); }
+    .ticket-contract-list a[aria-current] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
+    .ticket-contract-reader, .ticket-contract-body { min-width: 0; }
+    .ticket-contract-card { padding: 1.3rem 1.45rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+    .ticket-contract-card > h4 { margin-top: 0; font-size: 1.1rem; }
+    .ticket-contract-header .route-line { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; padding: .55rem .7rem; margin: .7rem 0 1rem; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--code-bg); }
+    .ticket-contract-header .route-line > * { min-width: 0; overflow-wrap: anywhere; }
+    .ticket-contract-card .method { display: inline-flex; padding: .14rem .5rem; border-radius: 5px; background: var(--accent); color: var(--on-accent); font: 700 .74rem var(--mono); letter-spacing: .04em; }
+    .ticket-contract-body .exchange-side + .exchange-side { margin-top: 1.3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+    .ticket-contract-body .exchange-side > h4 { margin-bottom: .4rem; }
+    .ticket-contract-body pre { margin: 0; }
+    @media (max-width: 64rem) { .ticket-contracts { grid-template-columns: minmax(0, 1fr); } .ticket-contract-list { position: static; max-height: 18rem; } }
+    .timeline { list-style: none; padding: 0; margin: .7rem 0; counter-reset: hop; }
+    .timeline li { position: relative; margin: 0 0 0 .66rem; padding: 0 0 .78rem 1.6rem; border-left: 1px solid var(--line); counter-increment: hop; }
+    .timeline li:last-child { padding-bottom: 0; border-color: transparent; }
+    .timeline li::before { content: counter(hop); position: absolute; left: -.68rem; top: .03rem; display: grid; place-items: center; width: 1.32rem; height: 1.32rem; border-radius: 50%; color: var(--on-accent); background: var(--accent); font: 650 .72rem/1 var(--mono); }
+    .timeline p { margin: .18rem 0 0; }
+    details { margin-block: .45rem; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--paper); transition: border-color .15s, box-shadow .15s; }
+    details[open] { border-color: var(--strong-line); }
+    summary { cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .detail-title { display: flex; align-items: center; gap: .65rem; min-height: 2.8rem; padding: .5rem .85rem; border-radius: calc(var(--radius-s) - 1px); color: var(--ink); font-size: .94rem; font-weight: 680; }
+    .detail-title:hover { background: var(--well); }
+    details[open] > .detail-title { border-bottom: 1px solid var(--line); border-end-start-radius: 0; border-end-end-radius: 0; background: var(--well); }
+    .detail-title > .mono { flex: none; padding: .08rem .42rem; border-radius: 5px; background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+    .detail-title .icon { width: 1rem; height: 1rem; margin-left: auto; color: var(--muted); transition: transform .2s; }
+    details[open] > .detail-title .icon { transform: rotate(90deg); }
+    .detail-body { padding: .9rem 1rem 1rem; }
+    .detail-body .mono { min-width: 3.55rem; }
+    .pair-list { display: grid; grid-template-columns: fit-content(15rem) minmax(0, 1fr); margin: .3rem 0; gap: .4rem 1.1rem; }
+    .pair-list dt { padding-top: .14rem; color: var(--muted); font-size: .8rem; font-weight: 680; }
+    .pair-list dd { margin: 0; }
+    .pair-list dd ul { margin: 0; }
+    .files { list-style: none; padding: 0; }
+    .files li code { display: block; }
+    .files li + li { margin-top: .52rem; }
+    .step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; margin-bottom: .55rem; }
+    .bar-foot { border-top: 1px solid var(--line); background: var(--paper); color: var(--muted); }
+    .bar-foot .shell { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; padding-block: .9rem; font-size: .8rem; }
+    :target:not(.pane) { scroll-margin-top: .35rem; }
+    tr:target { background: var(--accent-soft); }
+    details:target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+    @media (max-width: 72rem) {
+      .toolbar-inner { gap: .75rem; }
+      .tablist { gap: .1rem; }
+      .tablist button { padding-inline: .65rem; }
+      .graph-workspace.erd { grid-template-columns: minmax(0,1fr); }
+      .erd .graph-inspector { border-left: 0; border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 56rem) {
+      :root { --gutter: 1.2rem; }
+      .edge { min-width: 1.55rem; }
+    }
+    @media (max-width: 46rem) {
+      :root { --gutter: 1rem; --bar: 3.4rem; }
+      .identity .family { display: none; }
+      .toolbar-inner { gap: .5rem; }
+      .intro-inner { padding-block: 1.1rem; }
+      h1 { font-size: 1.82rem; }
+      h2 { font-size: 1.42rem; }
+      .pane { padding-block: .85rem 2.25rem; }
+      .index a { font-size: .82rem; }
+      .panel-heading { margin-bottom: .9rem; }
+      .block, .ticket-contract-card { padding: .95rem 1rem 1.05rem; }
+      .split { gap: .8rem; }
+      .diagram { padding: .7rem .75rem; }
+      .diagram-flow { flex-direction: column; gap: .22rem; }
+      .diagram-flow li { flex-direction: column; gap: .2rem; }
+      .diagram-flow li:last-child { flex: 1 1 auto; }
+      .node { min-height: 0; }
+      .diagram-flow .edge { flex-direction: row-reverse; justify-content: start; max-width: none; padding-left: .7rem; gap: .3rem; }
+      .diagram-flow .edge .icon { transform: rotate(90deg); }
+      .pair-list { grid-template-columns: minmax(0,1fr); gap: .15rem; }
+      .pair-list dd + dt { margin-top: .42rem; }
+      .detail-body { padding-inline: .7rem; }
+      th, td { padding: .44rem .5rem; }
+    }
+    @media (max-width: 27rem) {
+      .split { grid-template-columns: minmax(0,1fr); }
+      .route .ref { margin-left: 0; }
+    }
+    .q-list { display: grid; gap: .55rem; margin-top: .8rem; }
+    .q-item { display: grid; grid-template-columns: 3.4rem minmax(0,1fr); gap: .8rem; align-items: start; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--paper); transition: border-color .15s, box-shadow .15s; }
+    .q-item > .mono { justify-self: start; padding: .1rem .42rem; border-radius: 5px; background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+    .q-item p { margin-top: .28rem; }
+    .q-item:target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    @media (max-width: 46rem) { .q-item { grid-template-columns: minmax(0,1fr); gap: .45rem; } }
+    :root[data-kind="ticket"] .toolbar::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--accent), var(--stripe-end, var(--blue))); }
+    :root[data-kind="ticket"] .toolbar-inner { padding-top: 3px; }
+    .brand-logo { display: none; }
+    .controls .brand-logo { margin-inline-start: .25rem; }
+    .brand-caption { color: var(--muted); font-weight: 650; }
+    .brand-logo + .brand-caption { padding-inline-start: .75rem; border-inline-start: 1px solid var(--line); }
+    .ticket-copy { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0 0 .95rem; }
+    .ticket-copy button {
+      display: inline-flex; align-items: center; gap: .45rem; min-height: 2.4rem; padding: .3rem .95rem;
+      border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-weight: 660; font-size: .87rem;
+      transition: border-color .15s, color .15s, filter .15s, transform .1s;
+    }
+    .ticket-copy button:hover { border-color: var(--accent); color: var(--accent); }
+    .ticket-copy button:active { transform: translateY(1px); }
+    .ticket-copy button:first-child { border-color: var(--accent); background: var(--accent); color: var(--on-accent); box-shadow: var(--lift); }
+    .ticket-copy button:first-child:hover { color: var(--on-accent); filter: brightness(1.1); }
+    .ticket-copy .icon { width: 1rem; height: 1rem; }
+    .ticket-copy-status { min-height: 1.2em; margin: -.45rem 0 .95rem; color: var(--accent); font-size: .84rem; font-weight: 650; }
+    .ticket-copy-status:empty { display: none; }
+    .copy-fallback { width: 100%; min-height: 7rem; margin: 0 0 .95rem; padding: .6rem .7rem; color: var(--ink); background: var(--paper); border: 1px solid var(--strong-line); border-radius: var(--radius-s); resize: vertical; }
+    .sql-migration + p { margin-top: .75rem; }
+    :root[data-kind="ticket"] .map-node .map-title { text-wrap: pretty; }
+    @media (max-width: 46rem) {
+      .brand-logo + .brand-caption { display: none; }
+      .controls .brand-logo { display: none; }
+    }
+    @media (max-width: 22rem) {
+      .controls { gap: .35rem; }
+    }
+    .lang-switch { --lang-count: 2; }
+    html[lang="en"] [data-copy]:not([data-copy="en"]) { display: none !important; }
+    html[lang="ru"] [data-copy]:not([data-copy="ru"]) { display: none !important; }
+  </style>
+</head>
+<body>
+  <noscript><p class="shell">Enable JavaScript to view the ticket.</p></noscript>
+  <script type="application/json" id="ticket-content">
+{
+  "ru": {
+    "title": "Предотвратить дубли экспорта отчёта при повторе запроса",
+    "description": "## Проблема\n\nКогда клиент повторяет создание экспорта после таймаута, сервис может поставить один и тот же отчёт в очередь несколько раз. Добавить поддержку ключа запроса, чтобы безопасно повторять создание, не меняя поведение клиентов без ключа.\n\n## Требования\n\n- REQ-01 · Новый экспорт: В reporting-service один валидный POST без ключа или с новым ключом создаёт одно задание в статусе QUEUED. 202 Accepted возвращается только после коммита.\n- REQ-02 · Повтор с тем же периодом: Для того же аккаунта, ключа и периода вернуть 200 OK с исходными exportId и createdAt, актуальным status и тем же Location. Сравнивать даты, а не байты JSON. Не создавать задание и не запускать экспорт повторно, даже при статусе FAILED.\n- REQ-03 · Ключ занят другим периодом: Если у того же аккаунта изменилось хотя бы одно значение периода, вернуть 409 с кодом IDEMPOTENCY_KEY_REUSED. Исходное задание не менять. В другом аккаунте тот же ключ независим.\n- REQ-04 · Гонки и сбои: Проверять права и входные данные до обращения к ключу. При гонке с совпадающими данными один запрос получает 202, второй 200; при разных датах второй получает 409. Если транзакция откатилась, ключ не считается занятым. При 503 или потере ответа клиент повторяет тот же запрос с тем же ключом.\n\n## Контракт HTTP\n\nPOST /v1/report-exports принимает Content-Type: application/json, Bearer-токен с правом report:export и обязательные даты from и to (YYYY-MM-DD, включительно, от 1 до 31 календарного дня, from ≤ to). Аккаунт берётся из токена. Idempotency-Key необязателен, допустимо не более одного значения; оно должно соответствовать [A-Za-z0-9._-]{8,80}. Регистр учитывается.\n\nУ 202 и 200 один ответ: exportId (UUID), createdAt (UTC, RFC 3339), status (QUEUED, RUNNING, READY или FAILED) и заголовок Location: /v1/report-exports/{exportId}. Первая выдача 202 содержит QUEUED; 200 отражает состояние на момент чтения.\n\nПример тела ошибки: {\"code\":\"IDEMPOTENCY_KEY_REUSED\"}. Коды:\n\n- 400 INVALID_REQUEST: Повтор заголовка, недопустимый ключ, тело запроса или период.\n- 401 UNAUTHENTICATED: Нет действительного токена.\n- 403 FORBIDDEN: Нет разрешения report:export.\n- 409 IDEMPOTENCY_KEY_REUSED: Этот ключ уже занят другим периодом в аккаунте.\n- 415 UNSUPPORTED_MEDIA_TYPE: Тело не передано как application/json.\n- 503 EXPORT_TEMPORARILY_UNAVAILABLE: Временная недоступность записи или неопределённый результат коммита. Retry-After: 1.\n- 500 INTERNAL_ERROR: Неожиданная ошибка; детали хранения не раскрываются.\n\n## Данные и выкатка\n\nPostgreSQL: добавить nullable idempotency_key (text, COLLATE \"C\") в report_export_jobs и частичный уникальный индекс по (account_id, idempotency_key) WHERE idempotency_key IS NOT NULL. account_id ссылается на report_accounts.id; даты хранятся в period_from и period_to. Старые строки не обновлять. Не вводить отдельный TTL для ключа: он хранится вместе с заданием.\n\nПуть с ключом: INSERT … ON CONFLICT по частичному индексу. Если вставка не вернула строку, отдельным SELECT в READ COMMITTED прочитать задание по аккаунту и ключу и сравнить даты. Обработчик экспорта подбирает только закоммиченные QUEUED-задания. Путь без ключа сохраняет NULL и создаёт отдельное задание.\n\nВыкатка: создание индекса CONCURRENTLY выполняется вне транзакции. Включать обработку ключей только при валидном индексе. Если миграция индекса прервана и оставила невалидный индекс, восстановить его до включения обработки ключей.\n\n## Автоматические тест-кейсы\n\n- TC-01 · Первый запрос и повтор после готовности: Новый ключ в аккаунте A. Один воркер переводит созданное задание в READY. Отправить POST, дождаться READY, затем повторить его с обратным порядком полей JSON. Первый ответ 202/QUEUED, второй 200/READY; exportId, createdAt и Location совпадают. Одна строка задания и одна обработка. (REQ-01, REQ-02)\n- TC-02 · Тот же ключ: другой период и аккаунт: У аккаунта A уже есть задание с ключом K. У B ключа K нет. В A повторить K с другими датами; в B отправить K с теми же новыми датами. A: 409 IDEMPOTENCY_KEY_REUSED, строка не меняется. B: 202, новый exportId; по одной строке на аккаунт. (REQ-03)\n- TC-03 · Конкурирующие запросы: Два независимых соединения с PostgreSQL; новый ключ на каждый сценарий. Параллельно отправить запросы с одинаковым ключом и совпадающими датами, затем повторить сценарий с разными датами. Для совпадающих дат получаем 202 + 200 с одним exportId. Для разных дат получаем 202 + 409, исходные даты сохранены. В каждом сценарии одна строка. (REQ-01, REQ-02, REQ-03, REQ-04)\n- TC-04 · Откат и потерянный ответ: В одном сценарии временный сбой перед коммитом, в другом пропущен ответ после коммита. Повторить идентичный POST с тем же ключом после каждого сбоя. После отката первый ответ 503 с Retry-After: 1 и нет строки; повтор 202. После потери ответа повтор 200 с закоммиченным exportId. По одному заданию на сценарий. (REQ-01, REQ-02, REQ-04)\n- TC-05 · Повтор без ключа и после FAILED: Есть задание FAILED с ключом K. Послать два одинаковых запроса без ключа и один повтор с K и исходными датами. Два 202 с разными UUID и NULL в idempotency_key. Повтор K: 200/FAILED с прежним UUID без дополнительной обработки. (REQ-01, REQ-02)\n- TC-06 · Валидация до обращения к данным: У аккаунта A занят ключ; наблюдение обращений к хранилищу. Отправить запросы без токена, без права, с двумя заголовками, неверным ключом, датами и типом содержимого. Соответственно 401, 403, 400, 400, 400, 415 с согласованными кодами ошибок; хранилище ключей не вызывается. Отдельно: длины 8/80 принимаются, 7/81 отклоняются; ключи разного регистра дают разные задания. (REQ-04)\n- TC-07 · Миграция на существующей базе: PostgreSQL со схемой до изменения и существующими заданиями. Применить обе миграции и проверить ограничения на NULL и непустых ключах в одном и разных аккаунтах. Индекс валиден, старые строки сохранены, NULL допустим в нескольких строках. Пара аккаунт + непустой ключ уникальна; одинаковый ключ в двух аккаунтах допустим. (REQ-01, REQ-03, REQ-04)\n\n## Критерии готовности\n\n- AC-01 · Поведение при повторах: Интеграционные тесты проходят в CI с PostgreSQL, включая сценарий с независимыми соединениями. (TC-01, TC-02, TC-03, TC-04, TC-05, TC-06)\n- AC-02 · Совместимость миграций: В CI миграции успешно применяются к схеме до изменения с существующими записями. (TC-07)"
+  },
+  "en": {
+    "title": "Prevent duplicate report exports on retry",
+    "description": "## Problem\n\nWhen a client retries export creation after a timeout, the service can enqueue the same report multiple times. Add a request key so creation can be retried safely without changing behavior for clients that do not send a key.\n\n## Requirements\n\n- REQ-01 · New export: In reporting-service, one valid POST without a key or with a fresh key creates one QUEUED job. Return 202 Accepted only after commit.\n- REQ-02 · Replay for the same date range: For the same account, key and date range, return 200 OK with the original exportId and createdAt, the current status, and the same Location. Compare dates, not JSON bytes. Do not create a job or restart an export, even for a FAILED job.\n- REQ-03 · Key already used for a different date range: When either date differs for the same account, return 409 with IDEMPOTENCY_KEY_REUSED. Leave the original job untouched. The same key is independent in another account.\n- REQ-04 · Races and failures: Validate access and inputs before looking up the key. For concurrent matching requests, one returns 202 and the other 200; for different dates, the other returns 409. A rolled-back transaction does not claim the key. On a 503 or a lost response, retry the same request with the same key.\n\n## HTTP contract\n\nPOST /v1/report-exports accepts Content-Type: application/json, a Bearer token with report:export, and required from/to dates (YYYY-MM-DD, 1 to 31 calendar days inclusive, from ≤ to). The token determines the account. Idempotency-Key is optional and at most one value is allowed; it must match [A-Za-z0-9._-]{8,80}. Values are case-sensitive.\n\nBoth 202 and 200 return exportId (UUID), createdAt (UTC, RFC 3339), status (QUEUED, RUNNING, READY or FAILED), and Location: /v1/report-exports/{exportId}. The first 202 contains QUEUED; a 200 reflects the state at read time.\n\nExample error body: {\"code\":\"IDEMPOTENCY_KEY_REUSED\"}. Error codes:\n\n- 400 INVALID_REQUEST: Repeated header, invalid key, request body, or date range.\n- 401 UNAUTHENTICATED: No valid token.\n- 403 FORBIDDEN: Missing the report:export permission.\n- 409 IDEMPOTENCY_KEY_REUSED: The key was already used for a different date range in this account.\n- 415 UNSUPPORTED_MEDIA_TYPE: Request body is not sent as application/json.\n- 503 EXPORT_TEMPORARILY_UNAVAILABLE: Temporary write failure or uncertain commit outcome. Retry-After: 1.\n- 500 INTERNAL_ERROR: Unexpected failure; do not expose storage details.\n\n## Data and rollout\n\nPostgreSQL: add nullable idempotency_key (text, COLLATE \"C\") to report_export_jobs and a partial unique index on (account_id, idempotency_key) WHERE idempotency_key IS NOT NULL. account_id references report_accounts.id; dates are stored in period_from and period_to. Do not backfill existing rows or introduce a separate key TTL: the key stays with its job.\n\nKeyed path: use INSERT … ON CONFLICT on the partial index. If the insert returns no row, read the job by account and key in a separate READ COMMITTED SELECT and compare the dates. The worker picks up only committed QUEUED jobs. The unkeyed path stores NULL and creates a separate job.\n\nRollout: run CREATE INDEX CONCURRENTLY outside a transaction. Enable key handling only once the index is valid. If an interrupted migration leaves an invalid index, restore it before enabling key handling.\n\n## Automated test cases\n\n- TC-01 · First request and replay after completion: Fresh key in account A. One worker moves the created job to READY. Send a POST, wait for READY, then repeat it with the JSON fields reversed. First response 202/QUEUED, second 200/READY. exportId, createdAt and Location match. One job row and one processing run. (REQ-01, REQ-02)\n- TC-02 · Same key: different date range and account: Account A already has a job with key K. Account B has no job with key K. In A, repeat K with different dates. In B, send K with the same new dates. A: 409 IDEMPOTENCY_KEY_REUSED; existing row unchanged. B: 202 with a different exportId; one row per account. (REQ-03)\n- TC-03 · Concurrent requests: Two independent PostgreSQL connections; use a fresh key for each scenario. Send parallel requests with the same key and identical dates, then run a separate scenario with different dates. Matching dates produce 202 + 200 with one exportId. Different dates produce 202 + 409 and the winning dates are retained. One row per scenario. (REQ-01, REQ-02, REQ-03, REQ-04)\n- TC-04 · Rollback and lost response: In one scenario a transient failure occurs before commit; in another the response is lost after commit. Repeat the identical POST with the same key after each failure. After rollback the first response is 503 with Retry-After: 1 and no persisted row; retry returns 202. After a lost response, retry returns 200 with the committed exportId. One job per scenario. (REQ-01, REQ-02, REQ-04)\n- TC-05 · Replay without a key and after FAILED: A FAILED job with key K exists. Send two identical unkeyed requests and one replay with K and the original dates. Two 202 responses with different UUIDs and NULL idempotency_key values. Replaying K returns 200/FAILED with the original UUID and no extra processing. (REQ-01, REQ-02)\n- TC-06 · Validation before storage access: Account A already has a key; monitor storage access. Send requests without a token, without permission, with two headers, an invalid key, invalid dates, and an unsupported content type. Return 401, 403, 400, 400, 400, and 415 respectively with the documented error codes; no key storage access. Also verify lengths 8/80 are accepted, 7/81 rejected, and different key casing creates distinct jobs. (REQ-04)\n- TC-07 · Migration on an existing database: PostgreSQL with the prior schema and existing jobs. Apply both migrations and verify constraints with NULL and non-null keys in the same and different accounts. Index is valid, old rows are preserved, and multiple NULL rows are allowed. Account plus non-null key is unique; the same key in two accounts is allowed. (REQ-01, REQ-03, REQ-04)\n\n## Acceptance criteria\n\n- AC-01 · Replay behavior: Integration tests pass in CI against PostgreSQL, including the case with independent connections. (TC-01, TC-02, TC-03, TC-04, TC-05, TC-06)\n- AC-02 · Migration compatibility: In CI, migrations apply successfully to the prior schema populated with existing records. (TC-07)"
+  }
+}
+  </script>
+  <script id="shell">
+    "use strict";
+
+    // Shared runtime of spec.html and ticket.html. html_shell.py stamps this script into every document and
+    // verifies it byte for byte, so a document composes its pages only from the components exported as `ui`.
+    const ui = (() => {
+      // Document languages come from the <html data-languages> attribute that html_shell.py stamps from the configuration.
+      const languages = (document.documentElement.dataset.languages || "en").split(" ");
+      // Text is `L({ en, ru, ... })`; the two-argument `L(ru, en)` is the older Russian and English form.
+      const L = (...values) => values.length === 1 && values[0] && typeof values[0] === "object" && !(values[0] instanceof Node)
+        ? values[0] : { ru: values[0], en: values[1] };
+      // Controls (zoom, copy, theme, language switch) are labelled in English only; labels that read as part of the
+      // document (tabs, legends, change states) follow the document language. A missing language shows English,
+      // then the first document language.
+      const pick = (text, lang) => text[lang] ?? text.en ?? text[languages[0]] ?? Object.values(text)[0];
+      const isText = value => value && typeof value === "object" && !(value instanceof Node) && !Array.isArray(value);
+      const SVG = "http://www.w3.org/2000/svg";
+      const icons = {
+        file: ["M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z", "M14 2v6h6M8 13h8m-8 4h6"],
+        sun: ["M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0", "M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"],
+        moon: ["M20.99 13.6a9 9 0 0 1-10.59-10.59A9 9 0 1 0 20.99 13.6Z"],
+        chevron: ["m9 18 6-6-6-6"],
+        arrow: ["M5 12h14m-7-7 7 7-7 7"],
+        plus: ["M5 12h14M12 5v14"],
+        minus: ["M5 12h14"],
+        maximize: ["M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3"],
+        diamond: ["M12 2.8 21.2 12 12 21.2 2.8 12Z"],
+        copy: ["M8 8h11a2 2 0 0 1 2 2v11a0 0 0 0 1 0 0H10a2 2 0 0 1-2-2Zm5-5H5a2 2 0 0 0-2 2v8"]
+      };
+      const ariaTranslations = [];
+
+      function icon(name) {
+        const svg = document.createElementNS(SVG, "svg");
+        svg.setAttribute("class", "icon");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+        for (const d of icons[name]) {
+          const path = document.createElementNS(SVG, "path");
+          path.setAttribute("d", d);
+          svg.append(path);
+        }
+        return svg;
+      }
+
+      function h(tag, attrs, ...children) {
+        const el = document.createElement(tag);
+        for (const [key, value] of Object.entries(attrs || {})) {
+          if (value !== null && value !== undefined) el.setAttribute(key, value);
+        }
+        for (const child of children.flat(Infinity)) {
+          if (child == null || typeof child === "boolean") continue;
+          if (child instanceof Node || typeof child === "string" || typeof child === "number") {
+            el.append(child);
+          } else if (languages.length === 1) {
+            el.append(h("span", { lang: languages[0] }, pick(child, languages[0])));
+          } else {
+            for (const lang of languages) el.append(h("span", { "data-copy": lang, lang }, pick(child, lang)));
+          }
+        }
+        return el;
+      }
+
+      function named(el, name, tooltip = false) {
+        ariaTranslations.push([el, name, tooltip]);
+        return el;
+      }
+
+      const a = (id, label = id, cls = "ref") => h("a", { href: `#${id}`, class: cls }, label);
+      const refs = (...ids) => h("div", { class: "refs" }, ids.flat().filter(Boolean).map(id => a(id)));
+      const p = (...content) => h("p", null, content);
+      const code = value => h("code", null, value);
+      const pre = value => h("pre", { tabindex: 0 }, code(value));
+      const jsonChanges = {
+        new: { label: L("Добавляется", "Added") },
+        changed: { label: L("Меняется", "Changed") },
+        removed: { label: L("Удаляется", "Removed") }
+      };
+
+      function jsonLines(value, stateOf) {
+        const lines = [];
+        const walk = (item, depth, prefix, path, inherited, trailing) => {
+          const state = stateOf(path) || inherited;
+          const pad = "  ".repeat(depth);
+          if (item === null || typeof item !== "object") {
+            lines.push([pad + prefix + JSON.stringify(item) + trailing, state]);
+            return;
+          }
+          const array = Array.isArray(item);
+          const entries = array ? item.map((child, i) => [i, child]) : Object.entries(item);
+          const [open, close] = array ? ["[", "]"] : ["{", "}"];
+          if (!entries.length) {
+            lines.push([pad + prefix + open + close + trailing, state]);
+            return;
+          }
+          lines.push([pad + prefix + open, state]);
+          entries.forEach(([key, child], i) => walk(child, depth + 1, array ? "" : `${JSON.stringify(key)}: `,
+            [...path, key], state, i < entries.length - 1 ? "," : ""));
+          lines.push([pad + close + trailing, state]);
+        };
+        walk(value, 0, "", [], undefined, "");
+        return lines;
+      }
+
+      const jsonPre = lines => h("pre", { tabindex: 0 }, h("code", null, lines.map(([text, state]) =>
+        h("span", { class: state ? `json-line change-${state}` : "json-line" }, text))));
+
+      const jsonLegend = (...groups) => {
+        const used = Object.keys(jsonChanges).filter(state => groups.some(lines => lines.some(([, lineState]) => lineState === state)));
+        return h("div", { class: "json-legend" }, used.map(state => pill(jsonChanges[state].label, `change-${state}`)));
+      };
+
+      function json(value, changes) {
+        if (!changes) return pre(JSON.stringify(value, null, 2));
+        const rules = Object.entries(changes).map(([path, state]) => {
+          if (!jsonChanges[state]) throw new Error(`Unknown JSON change state "${state}" for ${path}`);
+          return { parts: path.match(/[^.[\]]+/g) || [], state };
+        });
+        const matches = (rule, path) => rule.parts.length === path.length
+          && rule.parts.every((part, i) => part === "*" || part === String(path[i]));
+        const lines = jsonLines(value, path => rules.find(rule => matches(rule, path))?.state);
+        return h("div", { class: "json-diff" }, jsonLegend(lines), jsonPre(lines));
+      }
+
+      function jsonDiff(before, after) {
+        const left = new Map();
+        const right = new Map();
+        const key = path => JSON.stringify(path);
+        const kind = item => item === null ? "null" : Array.isArray(item) ? "array" : typeof item;
+        const compare = (was, will, path) => {
+          if (kind(was) !== kind(will) || (kind(was) !== "object" && kind(was) !== "array")) {
+            if (JSON.stringify(was) !== JSON.stringify(will)) {
+              left.set(key(path), "changed");
+              right.set(key(path), "changed");
+            }
+            return;
+          }
+          const keys = kind(was) === "array"
+            ? Array.from({ length: Math.max(was.length, will.length) }, (_, i) => i)
+            : [...new Set([...Object.keys(was), ...Object.keys(will)])];
+          for (const child of keys) {
+            const childPath = [...path, child];
+            if (!(child in was)) right.set(key(childPath), "new");
+            else if (!(child in will)) left.set(key(childPath), "removed");
+            else compare(was[child], will[child], childPath);
+          }
+        };
+        compare(before, after, []);
+        const wasLines = jsonLines(before, path => left.get(key(path)));
+        const willLines = jsonLines(after, path => right.get(key(path)));
+        const side = (title, lines) => h("div", { class: "json-side" }, h("div", { class: "json-side-title" }, title), jsonPre(lines));
+        return h("div", { class: "json-diff" }, jsonLegend(wasLines, willLines),
+          h("div", { class: "json-compare" }, side(L("Сейчас", "Now"), wasLines), side(L("Станет", "After the change"), willLines)));
+      }
+
+      const pill = (label, tone = "") => h("span", { class: `pill ${tone}` }, label);
+      const mono = value => h("span", { class: "mono" }, value);
+      const subheading = title => h("h4", { class: "subheading" }, title);
+      const list = entries => h("ul", null, entries.map(entry => h("li", null, entry)));
+      const note = (text, tone = "") => h("div", { class: `note ${tone}` }, p(text));
+      const block = (id, title, ...content) => h("section", { id, class: "block" }, h("h3", null, title), content);
+      const pairs = rows => h("dl", { class: "pair-list" }, rows.map(([term, description]) => [h("dt", null, term), h("dd", null, description)]));
+
+      function table(cols, rows, label) {
+        const inner = h("table", null,
+          h("thead", null, h("tr", null, cols.map(col => h("th", { scope: "col" }, col)))),
+          h("tbody", null, rows.map(row => {
+            const { id, cells } = Array.isArray(row) ? { cells: row } : row;
+            return h("tr", { id }, cells.map(cell => h("td", null, cell)));
+          })));
+        return named(h("div", { class: "table-scroll", tabindex: 0, role: "region" }, inner), label);
+      }
+
+      function detail(id, title, ...content) {
+        return h("details", { id },
+          h("summary", { class: "detail-title" }, id && mono(id), title, icon("chevron")),
+          h("div", { class: "detail-body" }, content));
+      }
+
+      function diagram(nodes, caption) {
+        const steps = h("ol", { class: "diagram-flow", style: `--nodes: ${nodes.length}` }, nodes.map(({ title, text, target, edge }) =>
+          h("li", null,
+            h("div", { class: "node" }, h("b", null, target ? a(target, title, "") : title), h("div", { class: "small muted" }, text)),
+            edge && h("div", { class: "edge" }, edge, icon("arrow")))));
+        return h("figure", { class: "diagram" }, steps, h("figcaption", null, caption));
+      }
+
+      function shape(tag, attrs, ...content) {
+        const el = document.createElementNS(SVG, tag);
+        for (const [key, value] of Object.entries(attrs || {})) el.setAttribute(key, value);
+        for (const child of content) el.append(child);
+        return el;
+      }
+
+      function svgText(text, x, y, tone = "") {
+        const label = shape("text", { x, y, "text-anchor": "middle", class: tone });
+        if (typeof text === "string") label.textContent = text;
+        else for (const lang of languages) label.append(shape("tspan", { "data-copy": lang, lang }, pick(text, lang)));
+        return label;
+      }
+
+      function place(el, x, y, width, height) {
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        if (width !== undefined) el.style.width = `${width}px`;
+        if (height !== undefined) el.style.height = `${height}px`;
+        return el;
+      }
+
+      // Cross-tab links to ERD entries select the corresponding item before scrolling.
+      const diagramAnchors = new Map();
+
+      function graphViewer({ id, title, caption, geometry, legend, kind }, scene, inspector) {
+        const extent = h("div", { class: "graph-extent" }, scene);
+        const viewport = named(h("div", { class: "graph-viewport", tabindex: 0, role: "region" }, extent), title);
+        const control = (glyph, name) => named(h("button", { type: "button" }, icon(glyph)), name, true);
+        const minus = control("minus", "Zoom out");
+        const plus = control("plus", "Zoom in");
+        const fit = control("maximize", "Fit diagram");
+        const scaleLabel = named(h("output", { class: "mono" }, "100%"), "Diagram scale");
+        const controls = named(h("div", { class: "graph-tools", role: "group" }, minus, scaleLabel, plus, fit), "Zoom and overview");
+        let current, zoom = 1, zoomMode = "read", drag, gestureScale = 1;
+
+        function resize(newZoom, anchor) {
+          const vw = viewport.clientWidth, vh = viewport.clientHeight;
+          if (!vw || !vh) return;
+          const g = geometry(vw);
+          const changed = !current || current.width !== g.width || current.height !== g.height;
+          const previousZoom = zoom;
+          const previousBounds = anchor && !changed && extent.getBoundingClientRect();
+          const cx = changed ? (g.focusX ?? g.width / 2) : (viewport.scrollLeft + vw / 2) / zoom;
+          const cy = changed ? 0 : (viewport.scrollTop + vh / 2) / zoom;
+          const widthScale = vw / g.width;
+          const heightLimit = Math.floor(parseFloat(getComputedStyle(viewport).maxHeight));
+          const fitScale = Math.min(2, widthScale, heightLimit / g.height);
+          if (zoomMode === "fit") zoom = fitScale;
+          else if (zoomMode === "read") zoom = Math.min(1.4, Math.max(.86, widthScale), Math.max(1, fitScale));
+          else if (newZoom !== undefined) zoom = Math.max(.25, Math.min(2, newZoom));
+          if (changed) g.arrange?.();
+          current = g;
+          scene.style.width = `${g.width}px`;
+          scene.style.height = `${g.height}px`;
+          scene.style.transform = `scale(${zoom})`;
+          extent.style.width = `${Math.ceil(g.width * zoom)}px`;
+          extent.style.height = `${Math.ceil(g.height * zoom)}px`;
+          viewport.style.setProperty("--diagram-height", extent.style.height);
+          if (previousBounds) {
+            const bounds = extent.getBoundingClientRect();
+            const factor = zoom / previousZoom;
+            viewport.scrollLeft += (anchor.clientX - previousBounds.left) * factor + bounds.left - anchor.clientX;
+            viewport.scrollTop += (anchor.clientY - previousBounds.top) * factor + bounds.top - anchor.clientY;
+          } else {
+            viewport.scrollLeft = cx * zoom - viewport.clientWidth / 2;
+            viewport.scrollTop = cy * zoom - viewport.clientHeight / 2;
+          }
+          scaleLabel.value = `${Math.round(zoom * 100)}%`;
+          minus.disabled = zoom <= .251;
+          plus.disabled = zoom >= 1.999;
+          fit.setAttribute("aria-pressed", String(zoomMode === "fit"));
+        }
+
+        function adjust(factor, anchor) {
+          zoomMode = "manual";
+          resize(zoom * factor, anchor);
+        }
+
+        minus.addEventListener("click", () => adjust(.8));
+        plus.addEventListener("click", () => adjust(1.25));
+        fit.addEventListener("click", () => { zoomMode = "fit"; resize(); });
+        new ResizeObserver(() => resize()).observe(viewport);
+
+        // Chromium-style trackpad pinch arrives as Ctrl+wheel.
+        viewport.addEventListener("wheel", event => {
+          if (!event.ctrlKey && !event.metaKey) return;
+          event.preventDefault();
+          const mode = event.deltaMode;
+          const unit = mode === WheelEvent.DOM_DELTA_LINE ? 16 : mode === WheelEvent.DOM_DELTA_PAGE ? viewport.clientHeight : 1;
+          if (!event.deltaY) return;
+          const step = Math.max(-.25, Math.min(.25, -event.deltaY * unit / 100));
+          adjust(Math.exp(step), event);
+        }, { passive: false });
+
+        // Safari supplies a cumulative scale instead of wheel deltas.
+        viewport.addEventListener("gesturestart", event => {
+          event.preventDefault();
+          gestureScale = 1;
+        }, { passive: false });
+        viewport.addEventListener("gesturechange", event => {
+          event.preventDefault();
+          if (!Number.isFinite(event.scale) || event.scale <= 0) return;
+          const anchor = Number.isFinite(event.clientX) && Number.isFinite(event.clientY) ? event : undefined;
+          adjust(event.scale / gestureScale, anchor);
+          gestureScale = event.scale;
+        }, { passive: false });
+        viewport.addEventListener("gestureend", event => event.preventDefault(), { passive: false });
+
+        viewport.addEventListener("pointerdown", event => {
+          if (event.pointerType !== "mouse" || event.button !== 0 || event.target.closest("button, a")) return;
+          if (viewport.scrollWidth <= viewport.clientWidth && viewport.scrollHeight <= viewport.clientHeight) return;
+          drag = { x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+          viewport.setPointerCapture(event.pointerId);
+          viewport.classList.add("is-panning");
+        });
+        viewport.addEventListener("pointermove", event => {
+          if (!drag) return;
+          viewport.scrollLeft = drag.left + drag.x - event.clientX;
+          viewport.scrollTop = drag.top + drag.y - event.clientY;
+        });
+        for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) viewport.addEventListener(type, () => {
+          drag = null;
+          viewport.classList.remove("is-panning");
+        });
+
+        return h("figure", { class: "graph", id: `graph-${id}` },
+          h("div", { class: "graph-bar" }, legend, controls),
+          h("div", { class: `graph-workspace ${kind}` }, viewport, inspector),
+          h("figcaption", null, caption));
+      }
+
+      function copySql(text) {
+        const source = pre(text);
+        const status = h("span", { role: "status", class: "small muted" });
+        const button = h("button", { type: "button" }, icon("copy"), "Copy SQL");
+        button.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(text);
+            status.replaceChildren(h("span", null, "Copied"));
+          } catch {
+            const selection = getSelection();
+            const range = document.createRange();
+            range.selectNodeContents(source);
+            selection.removeAllRanges();
+            selection.addRange(range);
+            status.replaceChildren(h("span", null, "SQL selected"));
+          }
+        });
+        return h("div", null, h("div", { class: "sql-tools" }, button, status), source);
+      }
+
+      const root = document.documentElement;
+      const strong = (...content) => h("strong", null, content);
+      const muted = (...content) => h("span", { class: "small muted" }, content);
+      const group = (...content) => h("div", null, content);
+      const ref = (id, label = id) => a(id, label);
+      const link = (id, label = id) => a(id, label, "");
+      const ordered = entries => h("ol", null, entries.map(entry => h("li", null, entry)));
+      const tags = (...items) => h("div", { class: "step-meta" }, items);
+      const files = entries => h("ul", { class: "files" }, entries.map(([path, text]) => h("li", null, code(path), muted(text))));
+      const timeline = hops => h("ol", { class: "timeline" }, hops.map(([title, copy]) => h("li", null, h("h4", null, title), p(copy))));
+      const split = (...columns) => h("div", { class: "split" }, columns.map(([title, ...content]) => h("div", null, h("h4", null, title), content)));
+      const questions = rows => h("div", { class: "q-list" }, rows.map(({ id, title, kind, answer, refs: links = [] }) =>
+        h("article", { id, class: "q-item" }, mono(id), h("div", null, h("h4", null, title), p(muted(kind), " · ", answer), refs(links)))));
+      const routeLine = ({ id, method, path }, showRef) => h("div", { class: "route" }, pill(method, method === "GET" ? "blue" : "teal"), code(path), showRef && a(id));
+      const migration = (id, name, sql) => h("section", { id, class: "sql-migration" }, subheading(code(name)), copySql(sql));
+      const data = id => JSON.parse(document.querySelector(`script[type="application/json"]#${CSS.escape(id)}`).textContent);
+
+      function flowGraph(model, caption) {
+        const width = 944, nodeWidth = 244, nodeHeight = 76;
+        const positions = new Map(model.nodes.map(node => [node.id, { ...node, x: 22 + node.col * 328 }]));
+        const scene = h("div", { class: "graph-scene" });
+        const inspector = named(h("aside", { id: `${model.id}-inspector`, class: "graph-inspector", "aria-live": "polite" }), model.name);
+        const svg = shape("svg", { class: "graph-svg", viewBox: `0 0 ${width} ${model.height}`, "aria-hidden": "true" });
+        const markerId = tone => `marker-${model.id}-${tone || "default"}`;
+        svg.append(shape("defs", {}, ...["", "failure", "retry"].map(tone => shape("marker", {
+          id: markerId(tone), viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse"
+        }, shape("path", { class: `graph-arrow ${tone}`, d: "M0 0 L10 5 L0 10 Z" })))));
+
+        function port(ref) {
+          const [id, token] = ref.split(".");
+          const { x, y } = positions.get(id);
+          const offset = Number(token.slice(1));
+          if (token[0] === "l") return [x, y + nodeHeight / 2 + offset];
+          if (token[0] === "r") return [x + nodeWidth, y + nodeHeight / 2 + offset];
+          return [x + nodeWidth / 2 + offset, y + (token[0] === "b" ? nodeHeight : 0)];
+        }
+
+        const lines = model.edges.map(([from, to, text, tone = "", corners = [], labelAt]) => {
+          const [x0, y0] = port(from), [x1, y1] = port(to);
+          const d = [[x0, y0], ...corners, [x1, y1]].map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
+          const path = shape("path", { class: `graph-edge ${tone}`, d, "marker-end": `url(#${markerId(tone)})` });
+          const [lx, ly] = labelAt || (x0 === x1 ? [x0 + 24, (y0 + y1) / 2 + 4] : [(x0 + x1) / 2, y0 - 8]);
+          return { path, text: text && svgText(text, lx, ly, tone), ends: [from.split(".")[0], to.split(".")[0]] };
+        });
+        svg.append(...lines.map(line => line.path), ...lines.flatMap(line => line.text ? [line.text] : []));
+
+        function inspect(node) {
+          for (const { id, button } of positions.values()) button.setAttribute("aria-pressed", String(id === node.id));
+          for (const line of lines) line.path.classList.toggle("is-related", line.ends.includes(node.id));
+          inspector.replaceChildren(
+            h("div", { class: "inspector-kicker" }, mono(model.id), h("span", { class: "small muted" }, node.hint)),
+            h("h4", null, node.title), p(node.body), refs(node.refs));
+        }
+
+        const buttons = [...positions.values()].map(node => {
+          node.button = place(h("button", { type: "button", class: `map-node ${node.kind}`, "aria-controls": inspector.id, "data-node": node.id },
+            h("span", { class: "map-title" }, node.kind === "decision" && icon("diamond"), h("span", null, node.title)),
+            h("span", { class: "map-hint" }, node.hint)), node.x, node.y, nodeWidth, nodeHeight);
+          node.button.addEventListener("click", () => inspect(node));
+          return node.button;
+        });
+        scene.append(svg, ...buttons);
+        inspect(positions.get(model.nodes[0].id));
+
+        const legend = h("div", { class: "graph-legend" },
+          [["decision", L("Условие", "Decision")], ["failure", L("Отказ", "Failure")], ["retry", L("Повтор", "Retry")]].map(([kind, title]) =>
+            h("span", { class: "legend-item" }, h("span", { class: `legend-mark ${kind}`, "aria-hidden": "true" }), title)));
+        return graphViewer({ id: model.id, title: model.name, caption, geometry: () => ({ width, height: model.height, focusX: width / 2 }),
+          legend, kind: "flow-graph" }, scene, inspector);
+      }
+
+      function contractCards(sectionId, entries) {
+        const title = L("Карточки контрактов", "Contract cards");
+        const cards = entries.map(({ id, title, method, path, body }) => ({
+          link: a(id, title, ""),
+          view: h("article", { id, class: "ticket-contract-card", hidden: "" }, h("h4", null, title),
+            method && h("div", { class: "ticket-contract-header" }, h("div", { class: "route-line" },
+              h("span", { class: "method" }, method), code(path))),
+            h("div", { class: "ticket-contract-body" }, body))
+        }));
+        const rail = named(h("nav", { class: "ticket-contract-list" }, cards.map(card => card.link)), title);
+        const reader = h("div", { class: "ticket-contract-reader" }, cards.map(card => card.view));
+        function select(card) {
+          for (const item of cards) {
+            item.view.hidden = item !== card;
+            if (item === card) item.link.setAttribute("aria-current", "location");
+            else item.link.removeAttribute("aria-current");
+          }
+          return card.view;
+        }
+        select(cards[0]);
+        for (const card of cards) {
+          diagramAnchors.set(card.view.id, () => select(card));
+          for (const child of card.view.querySelectorAll("[id]")) {
+            diagramAnchors.set(child.id, () => { select(card); return child; });
+          }
+        }
+        return block(sectionId, title, h("div", { class: "ticket-contracts" }, rail, reader));
+      }
+
+      // The heading is a title, or { id, title } when other sections link to this one.
+      const contractExchange = (heading, ...content) =>
+        h("section", { id: heading.title ? heading.id : null, class: "exchange-side" }, h("h4", null, heading.title || heading), content);
+
+      function contractVariant(title, open, ...content) {
+        const variant = detail(null, title, ...content);
+        variant.open = open;
+        return variant;
+      }
+
+      const dbKey = key => h("span", { class: `db-key ${key.toLowerCase()}` }, key);
+
+      // A table, field or relation in a schema diagram may carry the change it makes: "new", "changed" or "removed".
+      // Anything without a state is unchanged context and fades back once the diagram shows a change.
+      const schemaChanges = {
+        new: { mark: "+", label: L("Добавляется", "Added") },
+        changed: { mark: "~", label: L("Меняется", "Changed") },
+        removed: { mark: "−", label: L("Удаляется", "Removed") }
+      };
+      const fieldState = field => Array.isArray(field) ? field[5] : undefined;
+      const changeClass = state => schemaChanges[state] ? `change-${state}` : "";
+      const changeMark = state => schemaChanges[state] ? h("span", { class: `erd-change change-${state}`, "aria-hidden": "true" }, schemaChanges[state].mark) : null;
+      const changePill = state => schemaChanges[state] ? h("span", { class: `pill change-${state}` }, schemaChanges[state].label) : null;
+
+      // A table carries its x, y and width; a relation carries the polyline from its "one" end to its "many" end.
+      function erdExplorer({ id = "erd", title, caption, width, height, selected, tables, relations = [], fieldRefs = [] }) {
+        const inspector = named(h("aside", { class: "graph-inspector", id: `${id}-inspector`, "aria-live": "polite" }), "Selected schema item");
+        const scene = h("div", { class: "graph-scene" });
+        const svg = shape("svg", { class: "graph-svg", viewBox: `0 0 ${width} ${height}`, "aria-hidden": "true" });
+        const entries = new Map();
+        const paired = new Map();
+        for (const relation of relations) {
+          for (const pair of relation.pairs) {
+            for (const fieldId of pair) {
+              const links = paired.get(fieldId) || { relations: [], fields: [] };
+              links.relations.push(relation.id);
+              links.fields.push(...pair.filter(other => other !== fieldId));
+              paired.set(fieldId, links);
+            }
+          }
+        }
+
+        function select(entryId) {
+          const item = entries.get(entryId);
+          const fields = item.relation ? item.relation.pairs.flat() : paired.get(entryId)?.fields || [];
+          const active = item.relation ? [item.relation.id] : paired.get(entryId)?.relations || [];
+          const inspected = item.relation ? fields.map(fieldId => fieldId.split(".")[0]) : [item.tableId];
+          for (const [key, entry] of entries) {
+            entry.button.setAttribute("aria-pressed", String(entry === item));
+            entry.button.classList.toggle("is-related", entry !== item && fields.includes(key));
+            entry.card?.classList.toggle("is-inspected", inspected.includes(entry.tableId));
+          }
+          for (const edge of svg.querySelectorAll(".erd-link")) edge.classList.toggle("is-related", active.includes(edge.dataset.relation));
+          inspector.replaceChildren(...item.render());
+        }
+
+        function register(entryId, item) {
+          entries.set(entryId, item);
+          item.button.addEventListener("click", () => select(entryId));
+          diagramAnchors.set(entryId, () => { select(entryId); return scene.closest(".block"); });
+        }
+
+        const changes = [...tables.map(entity => entity.state), ...tables.flatMap(entity => entity.fields.map(fieldState)), ...relations.map(relation => relation.state)]
+          .filter(state => schemaChanges[state]);
+        if (changes.length) scene.classList.add("has-changes");
+
+        const cards = tables.map(entity => {
+          const header = h("button", { type: "button", class: "erd-heading", id: entity.id, "aria-controls": inspector.id },
+            h("b", null, changeMark(entity.state), entity.name), h("span", { class: "erd-status" }, entity.status));
+          const card = place(h("article", { class: `erd-entity ${changeClass(entity.state)}` }, header), entity.x, entity.y, entity.width);
+          register(entity.id, { button: header, tableId: entity.id, card, render: () => [
+            h("div", { class: "inspector-kicker" }, mono(entity.id), changePill(entity.state), pill(entity.status, entity.tone)),
+            h("h4", null, code(entity.name)), p(entity.about),
+            h("ul", { class: "files small" }, (entity.constraints || []).map(key => h("li", null, code(key)))), refs(entity.refs || [])
+          ] });
+          for (const field of entity.fields) {
+            const [column, type, keys, about, links = fieldRefs] = field;
+            const state = fieldState(field);
+            const fieldId = `${entity.id}.${column}`;
+            const button = h("button", { type: "button", class: `erd-field ${changeClass(state)}`, id: fieldId, "aria-controls": inspector.id },
+              h("span", { class: "erd-name" }, changeMark(state), column), h("span", { class: "erd-type" }, type), h("span", { class: "erd-keys" }, keys.map(dbKey)));
+            card.append(button);
+            register(fieldId, { button, tableId: entity.id, render: () => [
+              h("div", { class: "inspector-kicker" }, mono(entity.name), changePill(state), keys.map(dbKey)),
+              h("h4", null, code(column)), p(code(type)), p(about),
+              refs(paired.get(fieldId)?.relations[0] || entity.id, links)
+            ] });
+          }
+          return card;
+        });
+
+        const round = value => Math.round(value * 10) / 10;
+        const heading = ([x0, y0], [x1, y1]) => [(x1 - x0) / Math.hypot(x1 - x0, y1 - y0), (y1 - y0) / Math.hypot(x1 - x0, y1 - y0)];
+        const walk = ([x, y], [ux, uy], along, across = 0) => [round(x + ux * along - uy * across), round(y + uy * along + ux * across)];
+        const trace = points => points.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
+
+        const labels = relations.map(relation => {
+          const { line, ends } = relation;
+          const start = line[0], end = line.at(-1);
+          const out = heading(start, line[1]), back = heading(end, line.at(-2));
+          const fork = walk(end, back, 18);
+          const d = [trace(line), trace([walk(start, out, 12, -8), walk(start, out, 12, 8)]),
+            trace([fork, walk(end, back, 1, -9)]), trace([fork, walk(end, back, 1, 9)])].join(" ");
+          svg.append(shape("path", { class: `erd-link ${changeClass(relation.state)}`, "data-relation": relation.id, d }));
+          if (ends[1].startsWith("0")) {
+            const [cx, cy] = walk(end, back, 26);
+            svg.append(shape("circle", { class: "erd-link erd-dot", "data-relation": relation.id, cx, cy, r: 4.8 }));
+          }
+          svg.append(svgText(ends[0], ...walk(start, out, 14, 24), "erd-cardinality"), svgText(ends[1], ...walk(end, back, 19, -24), "erd-cardinality"));
+          const [x, y] = relation.labelAt || [(start[0] + end[0]) / 2 - 22, (start[1] + end[1]) / 2 - 37];
+          const button = named(place(h("button", { type: "button", id: relation.id, class: "erd-relation", "aria-controls": inspector.id }, relation.label || "FK"), x, y, 44),
+            relation.name, true);
+          register(relation.id, { button, relation, render: () => [
+            h("div", { class: "inspector-kicker" }, mono(relation.id), changePill(relation.state), pill(ends.join(" : "), "blue")),
+            h("h4", null, relation.title), ...(relation.summary ? [p(relation.summary)] : []), p(relation.about), refs(relation.refs || [])
+          ] });
+          return button;
+        });
+        scene.append(svg, ...cards, ...labels);
+        select(selected || tables[0].id);
+
+        const legend = h("div", { class: "graph-legend" },
+          [["PK", L("Первичный", "Primary")], ["FK", L("Внешний", "Foreign")], ["UQ", L("Уникальный", "Unique")]].map(([key, name]) => h("span", { class: "legend-item" }, dbKey(key), name)),
+          Object.keys(schemaChanges).filter(state => changes.includes(state)).map(state => h("span", { class: "legend-item" }, changePill(state))),
+          changes.length ? h("span", { class: "legend-item erd-context-note" }, L("Бледное — без изменений, для контекста", "Faded — unchanged context")) : null);
+        return graphViewer({ id, kind: "erd", title, caption, legend, geometry: () => ({ width, height }) }, scene, inspector);
+      }
+
+      // The canonical ticket description is read as `## ` section headings, paragraphs, and flat `- ` lists.
+      // Text before the first heading becomes an untitled section; a part missing in a language shows the first language.
+      const reviewSections = description => description.split(/\n\n(?=## )/).map(section => {
+        const [heading, ...groups] = section.split("\n\n");
+        return heading.startsWith("## ") ? { title: heading.slice(3), groups } : { groups: [heading, ...groups] };
+      });
+
+      function reviewBullet(line, lang, titles) {
+        const token = line.match(/^((?:REQ|TC|AC)-\d+) · /);
+        const id = token?.[1];
+        const start = token?.[0].length || 0;
+        const linkGroup = line.match(/ \(((?:REQ|TC)-\d+(?:, (?:REQ|TC)-\d+)*)\)$/);
+        const text = linkGroup ? line.slice(0, linkGroup.index) : line;
+        const title = titles[id];
+        const known = title && (isText(title) ? pick(title, lang) : title);
+        const divider = known && text.startsWith(known + ": ", start)
+          ? start + known.length : text.indexOf(": ", start);
+        return {
+          id,
+          content: divider === -1 ? line : [
+            h("strong", null, id && mono(id), id && " · ", text.slice(start, divider)),
+            ": ", text.slice(divider + 2),
+            linkGroup && [" (", linkGroup[1].split(", ").map((target, index) => [index ? ", " : "", a(target)]), ")"]
+          ]
+        };
+      }
+
+      let resetCopyStatus = () => {};
+      function copyTaskTools(content) {
+        const status = h("p", { role: "status", class: "ticket-copy-status" });
+        const fallback = named(h("textarea", { class: "copy-fallback", readonly: "", hidden: "" }),
+          "Text to copy");
+        let revision = 0;
+        resetCopyStatus = () => { revision++; status.replaceChildren(); fallback.hidden = true; fallback.value = ""; };
+
+        function button(label, source) {
+          const el = h("button", { type: "button" }, icon("copy"), label);
+          el.addEventListener("click", async () => {
+            resetCopyStatus();
+            const requested = revision;
+            const value = source(root.lang in content ? root.lang : languages[0]);
+            try {
+              await navigator.clipboard.writeText(value);
+              if (requested === revision) status.replaceChildren(h("span", null, "Copied"));
+            } catch {
+              if (requested !== revision) return;
+              fallback.hidden = false;
+              fallback.value = value;
+              fallback.focus();
+              fallback.select();
+              status.replaceChildren(h("span", null, "Text selected"));
+            }
+          });
+          return el;
+        }
+
+        return h("div", null, h("div", { class: "ticket-copy" },
+          button("Copy description", lang => content[lang].description),
+          button("Copy title", lang => content[lang].title)), status, fallback);
+      }
+
+      // The first ticket tab: the exact title and description from the ticket-content block with both copy actions.
+      // The block holds one `{ title, description }` per document language, keyed by language code.
+      function taskPage({ sections = [], titles = {} } = {}) {
+        const content = data("ticket-content");
+        function render() {
+          const parsed = Object.fromEntries(languages.map(lang => [lang, reviewSections((content[lang] || content[languages[0]]).description)]));
+          const first = parsed[languages[0]];
+          const each = make => Object.fromEntries(languages.map(lang => [lang, make(lang)]));
+          return first.map((section, index) => block(sections[index] || `task-${index + 1}`,
+            each(lang => parsed[lang][index]?.title || section.title || pick(L("Описание", "Description"), lang)),
+            section.groups.map((group, groupIndex) => {
+              const local = lang => parsed[lang][index]?.groups[groupIndex] || group;
+              if (!group.startsWith("- ")) return p(each(local));
+              return h("ul", null, group.split("\n").map((line, itemIndex) => {
+                const bullets = languages.map(lang => [lang, reviewBullet((local(lang).split("\n")[itemIndex] || line).slice(2), lang, titles)]);
+                const own = bullets[0][1];
+                return h("li", { id: own.id?.startsWith("REQ-") ? own.id : null },
+                  bullets.map(([lang, bullet]) => languages.length === 1
+                    ? h("span", { lang }, bullet.content)
+                    : h("span", { "data-copy": lang, lang }, bullet.content)));
+              }));
+            })));
+        }
+        return { id: "task", tab: L("Задача", "Task"), title: L("Описание задачи", "Task description"), tools: () => copyTaskTools(content), render };
+      }
+
+      // A brand pack adds a logo; html_shell.py stamps its name, position and caption choice on <html>.
+      const brand = root.dataset.brand;
+      const brandLogo = () => "brandLogo" in root.dataset ? h("span", { class: "brand-logo", role: "img", "aria-label": brand }) : null;
+      const kinds = {
+        spec: {
+          doc: L("Спецификация", "Specification"),
+          sections: L("Разделы спецификации", "Specification sections"),
+          identity: family => [icon("file"), L("Спецификация", "Specification"), family && h("span", { class: "family" }, family)]
+        },
+        ticket: {
+          doc: L("Описание задачи", "Ticket brief"),
+          sections: L("Разделы задачи", "Ticket sections"),
+          identity: () => [icon("file"), L("Описание задачи", "Ticket brief")]
+        }
+      };
+      function identity(kind, family) {
+        const logo = brandLogo();
+        if (!logo || root.dataset.brandPosition === "end") return kind.identity(family);
+        return [logo, root.dataset.brandCaption === "off" ? null : h("span", { class: "brand-caption" }, kind.doc, family && [" · ", family])];
+      }
+      const languageName = (lang, inLanguage) => {
+        try { return new Intl.DisplayNames([inLanguage], { type: "language" }).of(lang) || lang; } catch { return lang; }
+      };
+
+      const storageKey = "spec-shell";
+      const read = key => {
+        try { return localStorage.getItem(`${storageKey}.${key}`); } catch { return null; }
+      };
+      const write = (key, value) => {
+        try { localStorage.setItem(`${storageKey}.${key}`, value); } catch { /* File storage is optional. */ }
+      };
+
+      // Builds the whole page once: header with tabs and both switches, intro, one panel per page, footer.
+      function mount({ id, status, title, summary, family, meta = [], pages, footer = [] }) {
+        const kind = kinds[root.dataset.kind];
+        const langButtons = languages.length < 2 ? [] : languages.map(lang => named(
+          h("button", { type: "button", "data-lang": lang }, lang.split("-")[0].toUpperCase()),
+          languageName(lang, "en"), true));
+        const themeSwitch = named(
+          h("button", { type: "button", class: "theme-switch", role: "switch", "aria-checked": "false" },
+            h("span", { class: "switch-thumb" }), icon("sun"), icon("moon")),
+          "Dark theme", true);
+
+        const tabId = pageId => `tab-${pageId}`;
+        const tabs = pages.map(page => h("button", { id: tabId(page.id), type: "button", role: "tab", "aria-controls": page.id, "aria-selected": "false", tabindex: -1 }, page.tab));
+        const tablist = named(h("div", { class: "tablist", role: "tablist" }, tabs), kind.sections);
+        const toolbar = h("header", { class: "toolbar" }, h("div", { class: "shell toolbar-inner" },
+            h("div", { class: "identity" }, identity(kind, family)),
+            tablist,
+            h("div", { class: "controls" },
+              langButtons.length ? named(h("div", { class: "lang-switch", role: "group" }, h("span", { class: "switch-thumb" }), langButtons), "Document language") : null,
+              themeSwitch,
+              root.dataset.brandPosition === "end" ? brandLogo() : null)));
+
+        const panels = pages.map(page => {
+          const parts = page.render();
+          const indexName = L("В разделе", "In this section");
+          const index = named(h("nav", { class: "index" }, h("div", { class: "index-title" }, indexName),
+            h("ul", null, parts.map(part => h("li", null,
+              a(part.id, [...part.firstElementChild.childNodes].map(node => node.cloneNode(true)), ""))))), indexName);
+          return h("section", { class: "shell pane", id: page.id, role: "tabpanel", "aria-labelledby": tabId(page.id), tabindex: 0, hidden: "" },
+            h("div", { class: "reader" }, h("header", { class: "panel-heading" }, h("h2", null, page.title), page.lead && p(page.lead)), page.tools?.(), index, parts));
+        });
+
+        document.body.append(
+          a("main-content", "Skip to content", "skip"),
+          toolbar,
+          h("div", { class: "intro" }, h("div", { class: "shell intro-inner" },
+            h("div", { class: "intro-line" }, mono(id), status),
+            h("h1", null, title), p(summary),
+            h("dl", { class: "meta" }, meta.map(([key, value]) => h("div", null, h("dt", null, key), h("dd", null, value)))))),
+          h("main", { id: "main-content", tabindex: -1 }, panels),
+          h("footer", { class: "bar-foot" }, h("div", { class: "shell" }, footer))
+        );
+
+        function setLanguage(lang) {
+          resetCopyStatus();
+          root.lang = lang;
+          root.style.setProperty("--lang-index", String(Math.max(0, languages.indexOf(lang))));
+          document.title = `${isText(title) ? pick(title, lang) : title} | ${pick(kind.doc, lang)}`;
+          for (const [el, name, tooltip] of ariaTranslations) {
+            const label = isText(name) ? pick(name, lang) : name;
+            el.setAttribute("aria-label", label);
+            if (tooltip) el.title = label;
+          }
+          for (const button of langButtons) button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+          write("language", lang);
+        }
+
+        function setTheme(theme) {
+          root.dataset.theme = theme;
+          themeSwitch.setAttribute("aria-checked", String(theme === "dark"));
+          write("theme", theme);
+        }
+
+        function readHash() {
+          try { return decodeURIComponent(location.hash.slice(1)); } catch { return ""; }
+        }
+
+        function navigate(targetId, { update = false, replace = false, focus = false } = {}) {
+          const target = document.getElementById(targetId || pages[0].id);
+          const panel = target?.closest(".pane");
+          if (!panel) return false;
+
+          if (update && readHash() !== targetId) {
+            const hash = `#${encodeURIComponent(targetId)}`;
+            try { history[replace ? "replaceState" : "pushState"](null, "", hash); } catch { location.hash = hash; }
+          }
+
+          for (const item of panels) item.hidden = item !== panel;
+          const selected = document.getElementById(tabId(panel.id));
+          for (const tab of tabs) {
+            tab.setAttribute("aria-selected", String(tab === selected));
+            tab.tabIndex = tab === selected ? 0 : -1;
+          }
+          if (tablist.scrollWidth > tablist.clientWidth) selected.scrollIntoView({ block: "nearest", inline: "nearest" });
+          const blockId = target.closest(".block")?.id;
+          panel.querySelectorAll(".index a").forEach(anchor => {
+            if (anchor.hash === `#${blockId}`) anchor.setAttribute("aria-current", "location");
+            else anchor.removeAttribute("aria-current");
+          });
+
+          if (target !== panel) {
+            for (let ancestor = target; ancestor !== panel; ancestor = ancestor.parentElement) {
+              if (ancestor instanceof HTMLDetailsElement) ancestor.open = true;
+            }
+            const anchor = diagramAnchors.get(targetId)?.() || target;
+            const destination = anchor instanceof HTMLDetailsElement ? anchor.querySelector("summary") : anchor;
+            if (focus) {
+              if (!destination.hasAttribute("tabindex") && !(destination instanceof HTMLElement && destination.matches("summary,a,button"))) {
+                destination.tabIndex = -1;
+              }
+              destination.focus({ preventScroll: true });
+            }
+            anchor.scrollIntoView({ block: "start" });
+          } else {
+            if (focus) selected.focus({ preventScroll: true });
+            if (target.getBoundingClientRect().top < toolbar.getBoundingClientRect().bottom - 1) target.scrollIntoView({ block: "start" });
+          }
+          return true;
+        }
+
+        for (const button of langButtons) button.addEventListener("click", () => setLanguage(button.dataset.lang));
+        themeSwitch.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+        for (const tab of tabs) tab.addEventListener("click", () => navigate(tab.getAttribute("aria-controls"), { update: true, focus: true }));
+        tablist.addEventListener("keydown", event => {
+          const index = tabs.indexOf(event.target);
+          const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+          if (index < 0 || (offset === undefined && event.key !== "Home" && event.key !== "End")) return;
+          event.preventDefault();
+          const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + offset + tabs.length) % tabs.length;
+          navigate(tabs[next].getAttribute("aria-controls"), { update: true, replace: true, focus: true });
+        });
+
+        document.addEventListener("click", event => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const anchor = event.target.closest("a[href^='#']");
+          if (anchor && navigate(anchor.hash.slice(1), { update: true, focus: true })) event.preventDefault();
+        });
+        window.addEventListener("hashchange", () => navigate(readHash()));
+
+        const savedLanguage = read("language");
+        setLanguage(languages.includes(savedLanguage) ? savedLanguage : languages[0]);
+        const savedTheme = read("theme");
+        setTheme(savedTheme === "dark" || (savedTheme === null && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light");
+        if (!navigate(readHash())) navigate(pages[0].id);
+      }
+
+      // html_shell.py places the module of a document kind before the last statement; a module adds to `components`.
+      const components = {
+        L, p, strong, muted, code, pre, json, jsonDiff, mono, pill, ref, link, refs, list, ordered, pairs, table, note, subheading,
+        block, group, split, tags, files, timeline, detail, diagram, questions, routeLine, flowGraph, erdExplorer,
+        copySql, migration, contractCards, contractExchange, contractVariant, data, taskPage, mount
+      };
+      return Object.freeze(components);
+    })();
+  </script>
+  <script id="content">
+    "use strict";
+
+    const { L, p, strong, code, pre, mono, refs, pairs, table, block, group, detail, flowGraph, erdExplorer, migration, contractCards, contractExchange, contractVariant, data, taskPage, mount } = ui;
+
+    const ticketContent = data("ticket-content");
+    const feature = {
+      id: "TKT-DEMO-01",
+      title: L(Object.fromEntries(Object.entries(ticketContent).map(([lang, text]) => [lang, text.title]))),
+      summary: L({ en: "Retries for the same account and key return the same job. Without a key, each request still creates a new export.",
+        ru: "Для одного аккаунта и ключа повторы возвращают то же задание. Без ключа каждый запрос по-прежнему создаёт новый экспорт." })
+    };
+
+    const requestJson = { from: "2026-11-01", to: "2026-11-07" };
+    const createdJson = { exportId: "03146ecb-5649-4a2b-bbf8-21a334444ca0", status: "QUEUED", createdAt: "2026-11-08T10:00:00Z" };
+    const replayJson = { ...createdJson, status: "READY" };
+    const httpExample = (status, body) => [
+      status, "Content-Type: application/json", "Location: /v1/report-exports/" + body.exportId, "", JSON.stringify(body, null, 2)
+    ].join("\n");
+
+    const contract = {
+      input: L({ en: "POST /v1/report-exports accepts Content-Type: application/json, a Bearer token with report:export, and required from/to dates (YYYY-MM-DD, 1 to 31 calendar days inclusive, from ≤ to). The token determines the account. Idempotency-Key is optional and at most one value is allowed; it must match [A-Za-z0-9._-]{8,80}. Values are case-sensitive.",
+        ru: "POST /v1/report-exports принимает Content-Type: application/json, Bearer-токен с правом report:export и обязательные даты from и to (YYYY-MM-DD, включительно, от 1 до 31 календарного дня, from ≤ to). Аккаунт берётся из токена. Idempotency-Key необязателен, допустимо не более одного значения; оно должно соответствовать [A-Za-z0-9._-]{8,80}. Регистр учитывается." }),
+      output: L({ en: "Both 202 and 200 return exportId (UUID), createdAt (UTC, RFC 3339), status (QUEUED, RUNNING, READY or FAILED), and Location: /v1/report-exports/{exportId}. The first 202 contains QUEUED; a 200 reflects the state at read time.",
+        ru: "У 202 и 200 один ответ: exportId (UUID), createdAt (UTC, RFC 3339), status (QUEUED, RUNNING, READY или FAILED) и заголовок Location: /v1/report-exports/{exportId}. Первая выдача 202 содержит QUEUED; 200 отражает состояние на момент чтения." })
+    };
+
+    const errors = [
+      ["400", "INVALID_REQUEST", L({ en: "Repeated header, invalid key, request body, or date range.", ru: "Повтор заголовка, недопустимый ключ, тело запроса или период." })],
+      ["401", "UNAUTHENTICATED", L({ en: "No valid token.", ru: "Нет действительного токена." })],
+      ["403", "FORBIDDEN", L({ en: "Missing the report:export permission.", ru: "Нет разрешения report:export." })],
+      ["409", "IDEMPOTENCY_KEY_REUSED", L({ en: "The key was already used for a different date range in this account.", ru: "Этот ключ уже занят другим периодом в аккаунте." })],
+      ["415", "UNSUPPORTED_MEDIA_TYPE", L({ en: "Request body is not sent as application/json.", ru: "Тело не передано как application/json." })],
+      ["503", "EXPORT_TEMPORARILY_UNAVAILABLE", L({ en: "Temporary write failure or uncertain commit outcome. Retry-After: 1.", ru: "Временная недоступность записи или неопределённый результат коммита. Retry-After: 1." })],
+      ["500", "INTERNAL_ERROR", L({ en: "Unexpected failure; do not expose storage details.", ru: "Неожиданная ошибка; детали хранения не раскрываются." })]
+    ];
+
+    const dataNotes = [
+      L({ en: 'PostgreSQL: add nullable idempotency_key (text, COLLATE "C") to report_export_jobs and a partial unique index on (account_id, idempotency_key) WHERE idempotency_key IS NOT NULL. account_id references report_accounts.id; dates are stored in period_from and period_to. Do not backfill existing rows or introduce a separate key TTL: the key stays with its job.',
+        ru: 'PostgreSQL: добавить nullable idempotency_key (text, COLLATE "C") в report_export_jobs и частичный уникальный индекс по (account_id, idempotency_key) WHERE idempotency_key IS NOT NULL. account_id ссылается на report_accounts.id; даты хранятся в period_from и period_to. Старые строки не обновлять. Не вводить отдельный TTL для ключа: он хранится вместе с заданием.' }),
+      L({ en: "Keyed path: use INSERT … ON CONFLICT on the partial index. If the insert returns no row, read the job by account and key in a separate READ COMMITTED SELECT and compare the dates. The worker picks up only committed QUEUED jobs. The unkeyed path stores NULL and creates a separate job.",
+        ru: "Путь с ключом: INSERT … ON CONFLICT по частичному индексу. Если вставка не вернула строку, отдельным SELECT в READ COMMITTED прочитать задание по аккаунту и ключу и сравнить даты. Обработчик экспорта подбирает только закоммиченные QUEUED-задания. Путь без ключа сохраняет NULL и создаёт отдельное задание." }),
+      L({ en: "Rollout: run CREATE INDEX CONCURRENTLY outside a transaction. Enable key handling only once the index is valid. If an interrupted migration leaves an invalid index, restore it before enabling key handling.",
+        ru: "Выкатка: создание индекса CONCURRENTLY выполняется вне транзакции. Включать обработку ключей только при валидном индексе. Если миграция индекса прервана и оставила невалидный индекс, восстановить его до включения обработки ключей." })
+    ];
+
+    const tests = [
+      { id: "TC-01", title: L({ en: "First request and replay after completion", ru: "Первый запрос и повтор после готовности" }), refs: ["REQ-01", "REQ-02"],
+        given: L({ en: "Fresh key in account A. One worker moves the created job to READY.", ru: "Новый ключ в аккаунте A. Один воркер переводит созданное задание в READY." }),
+        when: L({ en: "Send a POST, wait for READY, then repeat it with the JSON fields reversed.", ru: "Отправить POST, дождаться READY, затем повторить его с обратным порядком полей JSON." }),
+        then: L({ en: "First response 202/QUEUED, second 200/READY. exportId, createdAt and Location match. One job row and one processing run.", ru: "Первый ответ 202/QUEUED, второй 200/READY; exportId, createdAt и Location совпадают. Одна строка задания и одна обработка." }) },
+      { id: "TC-02", title: L({ en: "Same key: different date range and account", ru: "Тот же ключ: другой период и аккаунт" }), refs: ["REQ-03"],
+        given: L({ en: "Account A already has a job with key K. Account B has no job with key K.", ru: "У аккаунта A уже есть задание с ключом K. У B ключа K нет." }),
+        when: L({ en: "In A, repeat K with different dates. In B, send K with the same new dates.", ru: "В A повторить K с другими датами; в B отправить K с теми же новыми датами." }),
+        then: L({ en: "A: 409 IDEMPOTENCY_KEY_REUSED; existing row unchanged. B: 202 with a different exportId; one row per account.", ru: "A: 409 IDEMPOTENCY_KEY_REUSED, строка не меняется. B: 202, новый exportId; по одной строке на аккаунт." }) },
+      { id: "TC-03", title: L({ en: "Concurrent requests", ru: "Конкурирующие запросы" }), refs: ["REQ-01", "REQ-02", "REQ-03", "REQ-04"],
+        given: L({ en: "Two independent PostgreSQL connections; use a fresh key for each scenario.", ru: "Два независимых соединения с PostgreSQL; новый ключ на каждый сценарий." }),
+        when: L({ en: "Send parallel requests with the same key and identical dates, then run a separate scenario with different dates.", ru: "Параллельно отправить запросы с одинаковым ключом и совпадающими датами, затем повторить сценарий с разными датами." }),
+        then: L({ en: "Matching dates produce 202 + 200 with one exportId. Different dates produce 202 + 409 and the winning dates are retained. One row per scenario.", ru: "Для совпадающих дат получаем 202 + 200 с одним exportId. Для разных дат получаем 202 + 409, исходные даты сохранены. В каждом сценарии одна строка." }) },
+      { id: "TC-04", title: L({ en: "Rollback and lost response", ru: "Откат и потерянный ответ" }), refs: ["REQ-01", "REQ-02", "REQ-04"],
+        given: L({ en: "In one scenario a transient failure occurs before commit; in another the response is lost after commit.", ru: "В одном сценарии временный сбой перед коммитом, в другом пропущен ответ после коммита." }),
+        when: L({ en: "Repeat the identical POST with the same key after each failure.", ru: "Повторить идентичный POST с тем же ключом после каждого сбоя." }),
+        then: L({ en: "After rollback the first response is 503 with Retry-After: 1 and no persisted row; retry returns 202. After a lost response, retry returns 200 with the committed exportId. One job per scenario.", ru: "После отката первый ответ 503 с Retry-After: 1 и нет строки; повтор 202. После потери ответа повтор 200 с закоммиченным exportId. По одному заданию на сценарий." }) },
+      { id: "TC-05", title: L({ en: "Replay without a key and after FAILED", ru: "Повтор без ключа и после FAILED" }), refs: ["REQ-01", "REQ-02"],
+        given: L({ en: "A FAILED job with key K exists.", ru: "Есть задание FAILED с ключом K." }),
+        when: L({ en: "Send two identical unkeyed requests and one replay with K and the original dates.", ru: "Послать два одинаковых запроса без ключа и один повтор с K и исходными датами." }),
+        then: L({ en: "Two 202 responses with different UUIDs and NULL idempotency_key values. Replaying K returns 200/FAILED with the original UUID and no extra processing.", ru: "Два 202 с разными UUID и NULL в idempotency_key. Повтор K: 200/FAILED с прежним UUID без дополнительной обработки." }) },
+      { id: "TC-06", title: L({ en: "Validation before storage access", ru: "Валидация до обращения к данным" }), refs: ["REQ-04"],
+        given: L({ en: "Account A already has a key; monitor storage access.", ru: "У аккаунта A занят ключ; наблюдение обращений к хранилищу." }),
+        when: L({ en: "Send requests without a token, without permission, with two headers, an invalid key, invalid dates, and an unsupported content type.", ru: "Отправить запросы без токена, без права, с двумя заголовками, неверным ключом, датами и типом содержимого." }),
+        then: L({ en: "Return 401, 403, 400, 400, 400, and 415 respectively with the documented error codes; no key storage access. Also verify lengths 8/80 are accepted, 7/81 rejected, and different key casing creates distinct jobs.", ru: "Соответственно 401, 403, 400, 400, 400, 415 с согласованными кодами ошибок; хранилище ключей не вызывается. Отдельно: длины 8/80 принимаются, 7/81 отклоняются; ключи разного регистра дают разные задания." }) },
+      { id: "TC-07", title: L({ en: "Migration on an existing database", ru: "Миграция на существующей базе" }), refs: ["REQ-01", "REQ-03", "REQ-04"],
+        given: L({ en: "PostgreSQL with the prior schema and existing jobs.", ru: "PostgreSQL со схемой до изменения и существующими заданиями." }),
+        when: L({ en: "Apply both migrations and verify constraints with NULL and non-null keys in the same and different accounts.", ru: "Применить обе миграции и проверить ограничения на NULL и непустых ключах в одном и разных аккаунтах." }),
+        then: L({ en: "Index is valid, old rows are preserved, and multiple NULL rows are allowed. Account plus non-null key is unique; the same key in two accounts is allowed.", ru: "Индекс валиден, старые строки сохранены, NULL допустим в нескольких строках. Пара аккаунт + непустой ключ уникальна; одинаковый ключ в двух аккаунтах допустим." }) }
+    ];
+
+    const dbTables = [
+      { id: "DM-01", name: "report_accounts", x: 21, y: 69, width: 234, status: L({ en: "Reference", ru: "Связь" }),
+        about: L({ en: "Existing account table. Only the field relevant to the relationship is shown.", ru: "Существующая таблица аккаунтов. На схеме показано только поле, нужное для связи." }),
+        constraints: ["PRIMARY KEY (id)"], refs: ["FK-01"],
+        fields: [["id", "uuid", ["PK"], L({ en: "Account identifier obtained from the token.", ru: "Идентификатор аккаунта, который получаем из токена." })]] },
+      { id: "DM-02", name: "report_export_jobs", x: 369, y: 39, width: 268, tone: "teal", state: "changed", status: L({ en: "Changed", ru: "Изменение" }),
+        about: L({ en: "Existing export job. The new field and index scope keys by account; read dates and current status from the same row.", ru: "Существующее задание экспорта. Новое поле и индекс ограничивают ключи по аккаунтам; даты и текущий статус берутся из той же строки." }),
+        constraints: ["PRIMARY KEY (id)", "FOREIGN KEY (account_id) REFERENCES report_accounts (id)", "UNIQUE (account_id, idempotency_key) WHERE idempotency_key IS NOT NULL"], refs: ["FK-01", "DB-01"],
+        fields: [
+          ["id", "uuid", ["PK"], L({ en: "Original exportId returned in all replays.", ru: "Исходный exportId, который возвращают все повторы." })],
+          ["account_id", "uuid", ["FK"], L({ en: "Job owner and first part of the unique pair.", ru: "Владелец задания и первая часть уникальной пары." })],
+          ["period_from", "date", [], L({ en: "Inclusive start. Compare with from on replay.", ru: "Начало периода включительно. Сравниваем с from при повторе." })],
+          ["period_to", "date", [], L({ en: "Inclusive end. Compare with to on replay.", ru: "Конец периода включительно. Сравниваем с to при повторе." })],
+          ["status", "text", [], L({ en: "QUEUED → RUNNING → READY or FAILED. Replay returns the current value.", ru: "QUEUED → RUNNING → READY или FAILED. Повтор возвращает текущее значение." })],
+          ["created_at", "timestamptz", [], L({ en: "Immutable creation timestamp, returned in UTC.", ru: "Неизменяемое время создания, возвращается в UTC." })],
+          ["idempotency_key", "text", ["UQ"], L({ en: "New nullable field. Uniqueness applies to the pair and only to non-null values. Comparison is case-sensitive (COLLATE C).", ru: "Новое nullable-поле. Уникальность парная, только по ненулевым значениям. Сравнение регистрозависимое (COLLATE C)." }), undefined, "new"]
+        ] }
+    ];
+
+    const migrations = [
+      { id: "DB-01", name: "V031__report_export_idempotency_key.sql", sql: [
+        "ALTER TABLE report_export_jobs",
+        '  ADD COLUMN idempotency_key text COLLATE "C";'
+      ].join("\n") },
+      { id: "DB-02", name: "V032__unique_report_export_key.sql", sql: [
+        "CREATE UNIQUE INDEX CONCURRENTLY uq_report_export_account_key",
+        "  ON report_export_jobs (account_id, idempotency_key)",
+        "  WHERE idempotency_key IS NOT NULL;"
+      ].join("\n") }
+    ];
+
+    const acceptance = [
+      { id: "AC-01", title: L({ en: "Replay behavior", ru: "Поведение при повторах" }),
+        body: L({ en: "Integration tests pass in CI against PostgreSQL, including the case with independent connections.", ru: "Интеграционные тесты проходят в CI с PostgreSQL, включая сценарий с независимыми соединениями." }),
+        checks: ["TC-01", "TC-02", "TC-03", "TC-04", "TC-05", "TC-06"] },
+      { id: "AC-02", title: L({ en: "Migration compatibility", ru: "Совместимость миграций" }),
+        body: L({ en: "In CI, migrations apply successfully to the prior schema populated with existing records.", ru: "В CI миграции успешно применяются к схеме до изменения с существующими записями." }),
+        checks: ["TC-07"] }
+    ];
+
+    const sectionIds = ["task-problem", "task-behavior", "task-api", "task-data", "task-tests", "task-acceptance"];
+
+    const flowNodes = [
+      ["request", 1, 22, "action", "POST /v1/report-exports", L({ en: "Client", ru: "Клиент" }),
+        L({ en: "The client sends dates and an optional replay key. The token determines the job owner.", ru: "Клиент передаёт даты и, при наличии, ключ повтора. Владелец задания определяется по токену." }), ["API-01"]],
+      ["valid", 1, 128, "decision", L({ en: "Valid request?", ru: "Запрос допустим?" }), L({ en: "Access · format · dates", ru: "Доступ · формат · даты" }),
+        L({ en: "Check token and permissions first, then content type, date range and key. Invalid requests never query key storage.", ru: "Сначала проверить токен и права, затем тип содержимого, период и ключ. Для недопустимого запроса хранилище ключей не вызывается." }), ["API-errors", "TC-06"]],
+      ["invalid", 0, 128, "failure", L({ en: "Request rejected", ru: "Запрос отклонён" }), "401 · 403 · 400 · 415",
+        L({ en: "Return the documented error; there is no new job and the key is not consumed.", ru: "Вернуть ошибку контракта; задание не создаётся, ключ не расходуется." }), ["API-errors", "TC-06"]],
+      ["key", 1, 234, "decision", L({ en: "Key provided?", ru: "Есть ключ?" }), "Idempotency-Key",
+        L({ en: "No key means legacy behavior. An empty header is not the same as no header: validation already rejects it.", ru: "Отсутствие ключа означает прежнее поведение. Пустое значение заголовка не считается отсутствием: оно уже отклонено валидацией." }), ["REQ-01", "TC-05"]],
+      ["legacy", 0, 234, "action", L({ en: "Unkeyed insert", ru: "Вставка без ключа" }), "idempotency_key = NULL",
+        L({ en: "Create a separate job with NULL. A transient failure uses the same 503 response; replay without a key is not deduplicated.", ru: "Создать отдельное задание с NULL. При временном сбое применяется тот же ответ 503; без ключа повтор не защищён от дублей." }), ["DM-02", "TC-05"]],
+      ["insert", 1, 340, "action", L({ en: "Atomic insert", ru: "Атомарная вставка" }), "INSERT … ON CONFLICT",
+        L({ en: "The unique index arbitrates races by account and key. Do not return a created job until after commit.", ru: "Уникальный индекс разрешает гонку по паре аккаунта и ключа. Ответ с созданным заданием отправляется только после коммита." }), ["DB-02", "TC-03"]],
+      ["retry", 2, 340, "retry", L({ en: "Retry the same request", ru: "Повторить тот же запрос" }), "503 · Retry-After: 1",
+        L({ en: "Return 503 for temporary storage failure or uncertain commit status. After a 503 or a lost response, retry with the same key and dates.", ru: "Если хранилище временно недоступно или результат коммита неизвестен, вернуть 503. После 503 или потери ответа клиент повторяет запрос с тем же ключом и датами." }), ["REQ-04", "TC-04"]],
+      ["new", 1, 446, "decision", L({ en: "Did the insert return a row?", ru: "Вставка вернула строку?" }), "RETURNING",
+        L({ en: "A row means a new job. If no row was returned, a separate SELECT by account and key reads the winning record.", ru: "Строка есть: новая задача. Строки нет: отдельный SELECT по паре аккаунт + ключ читает запись, которая выиграла гонку." }), ["DB-write", "TC-03"]],
+      ["created", 0, 446, "success", L({ en: "Job created", ru: "Задание создано" }), "202 · QUEUED",
+        L({ en: "Return the UUID and creation time along with Location. The worker sees the job after commit.", ru: "Вернуть UUID и время создания, а также Location. Воркер увидит задание после коммита." }), ["API-01", "TC-01"]],
+      ["same", 2, 446, "decision", L({ en: "Same date range?", ru: "Период совпал?" }), "period_from · period_to",
+        L({ en: "Compare both date values regardless of field order in the body. Other accounts cannot appear here because the SELECT is scoped to the token's account.", ru: "Сравнить обе даты как значения, независимо от порядка полей в теле. Другой аккаунт сюда не попадёт: SELECT ограничен аккаунтом из токена." }), ["REQ-02", "REQ-03"]],
+      ["worker", 0, 552, "action", L({ en: "Worker processes the report", ru: "Воркер обрабатывает отчёт" }), "QUEUED → RUNNING",
+        L({ en: "The existing worker moves the committed job to RUNNING, then READY or FAILED. A retry does not invoke the worker directly.", ru: "Существующий воркер переводит закоммиченное задание в RUNNING, затем READY или FAILED. Повтор запроса не вызывает воркер напрямую." }), ["DM-02.status", "TC-01"]],
+      ["conflict", 1, 552, "failure", L({ en: "Key already used", ru: "Ключ занят" }), "409 · IDEMPOTENCY_KEY_REUSED",
+        L({ en: "The existing row has different dates. Return 409 without changing the original job.", ru: "У существующей записи другие даты. Вернуть 409, не меняя исходное задание." }), ["API-errors", "TC-02"]],
+      ["replay", 2, 552, "success", L({ en: "Return the original job", ru: "Вернуть исходное задание" }), L({ en: "200 · current status", ru: "200 · актуальный статус" }),
+        L({ en: "Return the original exportId, createdAt, Location, and the current status. No new run, even if the job is FAILED.", ru: "Вернуть прежние exportId, createdAt и Location, плюс актуальный status. Нового запуска нет даже при FAILED." }), ["REQ-02", "TC-05"]],
+      ["status", 0, 658, "action", L({ en: "Read the result", ru: "Чтение результата" }), "GET /v1/report-exports/{exportId}",
+        L({ en: "The client can check state at Location. This existing GET is shown only to explain the full flow; its contract is not part of the change.", ru: "Клиент может проверить состояние по Location. Этот существующий GET показан только для понимания всего потока; его контракт задача не меняет." }), ["API-01", "TC-01"]]
+    ].map(([id, col, y, kind, title, hint, body, refs]) => ({ id, col, y, kind, title, hint, body, refs }));
+
+    const yes = L({ en: "Yes", ru: "Да" }), no = L({ en: "No", ru: "Нет" });
+    const exportFlow = {
+      id: "FLOW-01", height: 756, name: L({ en: "Export creation and retry", ru: "Создание и повтор экспорта" }), nodes: flowNodes,
+      edges: [
+        ["request.b", "valid.t"], ["valid.l", "invalid.r", no, "failure"], ["valid.b", "key.t", yes],
+        ["key.l", "legacy.r", no], ["key.b", "insert.t", yes], ["legacy.b", "created.t"],
+        ["insert.r", "retry.l", "503", "retry"], ["insert.b", "new.t"],
+        ["new.l", "created.r", yes], ["new.r", "same.l", no],
+        ["created.b", "worker.t"], ["worker.b", "status.t"], ["same.b", "replay.t", yes],
+        ["same.b-53", "conflict.t", no, "failure", [[747, 536], [472, 536]], [627, 533]]
+      ]
+    };
+
+    function flowTab() {
+      return [
+        block("flow-overall", L({ en: "End-to-end flow", ru: "Общий флоу" }),
+          flowGraph(exportFlow, L({ en: "The creation branch produces one job for the worker. The 200 and 409 branches use the existing record.", ru: "Ветка создания даёт одно задание воркеру. Ветки 200 и 409 работают с уже сохранённой записью." }))),
+        block("flow-branches", L({ en: "Request outcomes", ru: "Исходы запросов" }),
+          table([L({ en: "Condition", ru: "Условие" }), L({ en: "Response", ru: "Ответ" }), L({ en: "Effect", ru: "Эффект" })], [
+            [L({ en: "Key absent or new", ru: "Ключ отсутствует или новый" }), "202", L({ en: "One new job", ru: "Одно новое задание" })],
+            [L({ en: "Same account, key and date range", ru: "Тот же аккаунт, ключ и период" }), "200", L({ en: "Read the existing job only", ru: "Только чтение существующего задания" })],
+            [L({ en: "Same account and key, different date range", ru: "Тот же аккаунт и ключ, другой период" }), "409", L({ en: "No change to the existing record", ru: "Запись не меняется" })],
+            [L({ en: "Different account, same key", ru: "Другой аккаунт, тот же ключ" }), "202", L({ en: "Independent new job", ru: "Независимое новое задание" })],
+            [L({ en: "Temporary failure or uncertain commit", ru: "Временный сбой или коммит неизвестен" }), "503", L({ en: "Client retries with the original key", ru: "Клиент повторяет с прежним ключом" })]
+          ], L({ en: "Request outcomes", ru: "Исходы запросов" })))
+      ];
+    }
+
+    const erd = {
+      title: L({ en: "PostgreSQL table diagram", ru: "Схема таблиц PostgreSQL" }),
+      caption: L({ en: "An account relates to export jobs by account_id. UQ covers the account_id and idempotency_key pair only for non-null keys.", ru: "Аккаунт связан с заданиями экспорта по account_id. UQ относится к паре account_id и idempotency_key только для непустых ключей." }),
+      width: 658, height: 331, selected: "DM-02", fieldRefs: ["DB-01"], tables: dbTables,
+      relations: [{
+        id: "FK-01", pairs: [["DM-01.id", "DM-02.account_id"]], line: [[255, 132], [369, 132]], ends: ["1", "0..N"], labelAt: [290, 94],
+        name: L({ en: "Relationship: one account to zero or many jobs", ru: "Связь: один аккаунт, от нуля до многих заданий" }),
+        title: L({ en: "Account foreign key", ru: "Внешний ключ аккаунта" }),
+        summary: [code("report_export_jobs.account_id"), " → ", code("report_accounts.id")],
+        about: L({ en: "An account can have no jobs. Every job belongs to exactly one account; the same column scopes key uniqueness.", ru: "В аккаунте может не быть заданий. Каждое задание принадлежит ровно одному аккаунту; это же поле ограничивает область уникальности ключа." }),
+        refs: ["DM-01", "DM-02", "DB-01"]
+      }]
+    };
+
+    function contractTab() {
+      const method = "POST", path = "/v1/report-exports";
+      const request = keyed => [
+        method + " " + path, "Authorization: Bearer <access-token>", "Content-Type: application/json",
+        ...(keyed ? ["Idempotency-Key: export-20261107-run1"] : []), "", JSON.stringify(requestJson, null, 2)
+      ].join("\n");
+      return [contractCards("contracts", [{
+        id: "API-01", title: L({ en: "API-01 · Create report export", ru: "API-01 · Создать экспорт отчёта" }), method, path, body: [
+          contractExchange(L({ en: "Request", ru: "Запрос" }), p(contract.input),
+            contractVariant(L({ en: "With idempotency key", ru: "С ключом идемпотентности" }), true, pre(request(true))),
+            contractVariant(L({ en: "Without a key", ru: "Без ключа" }), false, pre(request(false)))),
+          contractExchange(L({ en: "Response", ru: "Ответ" }), p(contract.output),
+            contractVariant("202 Accepted", true, pre(httpExample("HTTP/1.1 202 Accepted", createdJson))),
+            contractVariant("200 OK", false, pre(httpExample("HTTP/1.1 200 OK", replayJson)))),
+          contractExchange({ id: "API-errors", title: L({ en: "Errors", ru: "Ошибки" }) },
+            table([L({ en: "Status", ru: "Статус" }), L({ en: "Code", ru: "Код" }), L({ en: "When to return", ru: "Когда возвращать" })],
+              errors.map(([status, errorCode, meaning]) => [mono(status), code(errorCode), meaning]), L({ en: "POST errors", ru: "Ошибки POST" })),
+            contractVariant(L({ en: "Error example", ru: "Пример ошибки" }), false, p(L({ en: "Error body contract:", ru: "Контракт тела ошибки:" })), pre('{"code":"IDEMPOTENCY_KEY_REUSED"}')),
+            refs("REQ-03", "REQ-04", "TC-02", "TC-04", "TC-06"))
+        ]
+      }])];
+    }
+
+    function dataTab() {
+      return [
+        block("db-schema", L({ en: "Schema and relationships", ru: "Схема и связи" }), erdExplorer(erd)),
+        block("db-migration", L({ en: "Migration SQL", ru: "SQL миграций" }),
+          migrations.map(({ id, name, sql }) => migration(id, name, sql)),
+          p(dataNotes[2]), refs("TC-07")),
+        block("DB-write", L({ en: "Writing with a key", ru: "Запись с ключом" }),
+          p(dataNotes[1]),
+          pre([
+            "INSERT INTO report_export_jobs",
+            "  (id, account_id, period_from, period_to, status, created_at, idempotency_key)",
+            "VALUES ($1, $2, $3, $4, 'QUEUED', $5, $6)",
+            "ON CONFLICT (account_id, idempotency_key)",
+            "  WHERE idempotency_key IS NOT NULL",
+            "  DO NOTHING",
+            "RETURNING id, status, created_at;",
+            "",
+            "SELECT id, period_from, period_to, status, created_at",
+            "FROM report_export_jobs",
+            "WHERE account_id = $2 AND idempotency_key = $6;"
+          ].join("\n")),
+          refs("REQ-02", "REQ-04", "TC-03"))
+      ];
+    }
+
+    function verificationTab() {
+      return [
+        block("test-cases", L({ en: "Automated test cases", ru: "Автоматические тест-кейсы" }),
+          tests.map(test => detail(test.id, test.title, pairs([
+            [L({ en: "Given", ru: "Дано" }), test.given],
+            [L({ en: "When", ru: "Действие" }), test.when],
+            [L({ en: "Then", ru: "Ожидание" }), test.then]
+          ]), refs(test.refs)))),
+        block("acceptance", L({ en: "Acceptance criteria", ru: "Критерии готовности" }),
+          table([L({ en: "Criterion", ru: "Критерий" }), L({ en: "Checks", ru: "Проверки" })], acceptance.map(({ id, title, body, checks }) =>
+            [group(strong(mono(id), " · ", title), p(body)), refs(checks)]
+          ), L({ en: "Acceptance criteria", ru: "Критерии готовности" })))
+      ];
+    }
+
+    const pages = [
+      taskPage({ sections: sectionIds, titles: Object.fromEntries(tests.map(test => [test.id, test.title])) }),
+      { id: "flow", tab: L({ en: "Flow", ru: "Флоу" }), title: L({ en: "Business flow", ru: "Бизнес-логика" }), render: flowTab },
+      { id: "contract", tab: L({ en: "Contracts", ru: "Контракты" }), title: L({ en: "HTTP contract change", ru: "Изменение HTTP-контракта" }), render: contractTab },
+      { id: "data", tab: L({ en: "Data", ru: "Данные" }), title: L({ en: "Data model", ru: "Модель данных" }), render: dataTab },
+      { id: "verification", tab: L({ en: "Verification", ru: "Проверки" }), title: L({ en: "Testing and acceptance", ru: "Тестирование и приёмка" }), render: verificationTab }
+    ];
+
+    mount({
+      id: feature.id,
+      title: feature.title,
+      summary: feature.summary,
+      meta: [
+        [L({ en: "Service", ru: "Сервис" }), code("reporting-service")],
+        [L({ en: "Type", ru: "Тип" }), L({ en: "Change", ru: "Изменение" })],
+        [L({ en: "Scope", ru: "Охват" }), L({ en: "1 HTTP operation · 1 table", ru: "1 HTTP-операция · 1 таблица" })]
+      ],
+      pages,
+      footer: [mono(feature.id)]
+    });
+  </script>
+</body>
+</html>

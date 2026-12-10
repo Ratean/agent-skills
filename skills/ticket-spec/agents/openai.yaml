@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ticket Spec"
+  short_description: "Grill and publish Jira or Trello tasks"
+  default_prompt: "Use $ticket-spec for one ticket.html per full task or Epic, in the configured document languages. Keep the grill and workflow state in private Markdown, never in the HTML. Review the exact title and description in HTML, then ask separately before publishing the approved language. Quick mode is fileless and only explicit."

@@ -1,0 +1,13 @@
+{
+  "languages": ["en", "de"],
+  "brand": "acme",
+  "design": { "tool": "penpot", "notes": "One Penpot project per product; link each feature's board in design/manifest.md." },
+  "projects": [
+    {
+      "match": "~/src/open-source/**",
+      "brand": null,
+      "languages": ["en"],
+      "design": { "tool": "code", "notes": "Prototype screens in the repository." }
+    }
+  ]
+}

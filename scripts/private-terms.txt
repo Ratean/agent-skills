@@ -1,0 +1,9 @@
+# Privacy guard patterns: one extended regular expression per line, matched case-insensitively
+# against the path and the content of every shipped file. Blank lines and # comments are ignored.
+# Terms that must not appear even here go into scripts/private-terms.local.txt (ignored by git)
+# or into a file named by $PRIVATE_TERMS_FILE (for example from a CI secret).
+\bTL-[0-9]+
+# Absolute home paths and e-mail addresses leak who wrote a file.
+/Users/[A-Za-z0-9._-]+/
+/home/[A-Za-z0-9._-]+/
+[A-Za-z0-9._%+-]+@(gmail|yahoo|outlook|hotmail|icloud)\.com

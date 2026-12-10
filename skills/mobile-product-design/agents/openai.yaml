@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mobile Product Design"
+  short_description: "Design KMP mobile screens and systems"
+  default_prompt: "Use $mobile-product-design to design an Android and iOS mobile experience with repository-owned artifacts and approval gates."

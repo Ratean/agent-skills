@@ -1,0 +1,52 @@
+# Whitelist: only what is listed below goes to GitHub. Everything else in ~/.agents
+# (third-party skills, private brand packs, notes, backups) stays local.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/dependencies.json
+!/install.sh
+!/install.ps1
+!/scripts/
+!/.github/
+!/.githooks/
+
+# Examples: the sample brand pack and configuration only.
+!/examples/
+/examples/*
+!/examples/brands/
+/examples/brands/*
+!/examples/brands/acme/
+!/examples/config.json
+!/examples/structures/
+
+# Skills: only the published ones. Third-party skills are installed from their own sources.
+!/skills/
+/skills/*
+!/skills/spec/
+!/skills/spec-shell/
+!/skills/ticket-spec/
+!/skills/code-review/
+!/skills/investigation/
+!/skills/java-kotlin-development/
+!/skills/test/
+!/skills/contract-and-schema-design/
+!/skills/web-development/
+!/skills/web-test/
+!/skills/web-code-review/
+!/skills/web-product-design/
+!/skills/web-asset-generation/
+!/skills/kotlin-multiplatform-development/
+!/skills/kotlin-multiplatform-test/
+!/skills/mobile-code-review/
+!/skills/mobile-product-design/
+!/skills/mobile-asset-generation/
+
+# Local additions to the privacy guard's term list stay private.
+/scripts/private-terms.local.txt
+
+# Never commit, anywhere.
+__pycache__/
+*.pyc
+.DS_Store

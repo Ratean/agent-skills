@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The README promises Python 3.9+: test the oldest supported and the latest release.
+        python-version: ["3.9", "3.x"]
+    name: checks (Python ${{ matrix.python-version }})
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Privacy guard
+        env:
+          # Optional repository secret with extra patterns, one per line, that must not appear in the public pattern file.
+          PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
+        run: |
+          printf '%s\n' "$PRIVATE_TERMS" > "$RUNNER_TEMP/private-terms.txt"
+          PRIVATE_TERMS_FILE="$RUNNER_TEMP/private-terms.txt" sh scripts/check-private-terms.sh
+      - name: Skill frontmatter
+        if: success() || failure()
+        run: python3 scripts/check-skills.py
+      - name: Relative links in skills
+        if: success() || failure()
+        run: python3 scripts/check-links.py
+      - name: Dependencies and installer data
+        if: success() || failure()
+        run: python3 scripts/check-dependencies.py
+      - name: Skill script tests
+        if: success() || failure()
+        run: sh scripts/run-skill-tests.sh
+      - name: Installer dry runs (sh, pwsh)
+        if: success() || failure()
+        run: |
+          sh install.sh --dry-run
+          sh install.sh --dry-run --skill spec --skill code-review --agent claude-code --required-only
+          sh -s -- --dry-run --deps-only < install.sh
+          pwsh -NoProfile -File install.ps1 -DryRun -Skill spec,code-review -Agent claude-code
+          pwsh -NoProfile -File install.ps1 -PrintData > "$RUNNER_TEMP/ps-data.txt"
+          sh install.sh --print-data | diff - "$RUNNER_TEMP/ps-data.txt"
+          # Windows PowerShell 5.1 reads a .ps1 without BOM as ANSI.
+          if LC_ALL=C grep -n '[^ -~	]' install.ps1; then echo "install.ps1 must be ASCII" >&2; exit 1; fi
+      - name: Installer without npx takes the git fallback
+        if: success() || failure()
+        run: |
+          PATH=/usr/bin:/bin sh install.sh --dry-run --skill web-development > "$RUNNER_TEMP/no-npx.txt" 2>&1 || {
+            cat "$RUNNER_TEMP/no-npx.txt"; exit 1; }
+          cat "$RUNNER_TEMP/no-npx.txt"
+          grep -q 'falling back to git clone and copy' "$RUNNER_TEMP/no-npx.txt"
+          grep -q '^Copying skill folders into ' "$RUNNER_TEMP/no-npx.txt"
+          grep -q '^+ git clone ' "$RUNNER_TEMP/no-npx.txt"
+          if grep -q '^+ npx ' "$RUNNER_TEMP/no-npx.txt"; then echo "the skills CLI was used without npx" >&2; exit 1; fi
+          # The fallback copies this checkout's own skills; only third-party sources are cloned.
+          grep -q '^Using the skills of this checkout: ' "$RUNNER_TEMP/no-npx.txt"
+      - name: Installer refuses to overwrite its own checkout
+        if: success() || failure()
+        run: |
+          # A maintainer's ~/.agents is a checkout of this repository: a real run must refuse, a dry run must say so.
+          home="$RUNNER_TEMP/home"
+          mkdir -p "$home/.agents" "$RUNNER_TEMP/stub"
+          git ls-files -z --cached --others --exclude-standard | tar --null -T - -cf - | tar -xf - -C "$home/.agents"
+          printf '#!/bin/sh\necho "npx stub: $*"\n' > "$RUNNER_TEMP/stub/npx"
+          chmod +x "$RUNNER_TEMP/stub/npx"
+          export HOME="$home" PATH="$RUNNER_TEMP/stub:$PATH"
+          out="$RUNNER_TEMP/guard.txt"
+          if sh "$home/.agents/install.sh" --skill spec > "$out" 2>&1; then cat "$out"; echo "did not refuse" >&2; exit 1; fi
+          cat "$out"
+          grep -q 'refusing: .* is the skills folder of the checkout' "$out"
+          if grep -q 'npx stub' "$out"; then echo "the skills CLI ran before the refusal" >&2; exit 1; fi
+          sh "$home/.agents/install.sh" --dry-run --skill spec > "$out" 2>&1
+          grep -q 'a real run would refuse' "$out"
+          sh "$home/.agents/install.sh" --skill spec --force-into-checkout > "$out" 2>&1
+          grep -q 'npx stub: -y skills add Ratean/agent-skills' "$out"
+          sh "$home/.agents/install.sh" --skill spec --deps-only > "$out" 2>&1
+          grep -q 'npx stub: -y skills add mattpocock/skills' "$out"
+
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Installer dry run (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -DryRun
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -DryRun -Skill mobile-product-design -Target "$env:RUNNER_TEMP\skills"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Installer as a script block, as the README runs it (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          # The README form: no file, so no checkout, embedded data and no `exit` that would end the session.
+          & ([scriptblock]::Create((Get-Content -Raw -LiteralPath install.ps1))) -DryRun -Skill spec
+          if (-not $?) { exit 1 }
+          if (Get-Variable -Name EmbeddedData -Scope Global -ErrorAction SilentlyContinue) { throw 'the script block leaked variables' }
+      - name: Installer data of Windows PowerShell 5.1 matches dependencies.json
+        shell: bash
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -PrintData > "$RUNNER_TEMP/ps-file.txt"
+          powershell -NoProfile -Command '& ([scriptblock]::Create((Get-Content -Raw -LiteralPath install.ps1))) -PrintData' > "$RUNNER_TEMP/ps-block.txt"
+          sh install.sh --print-data > "$RUNNER_TEMP/sh-data.txt"
+          diff --strip-trailing-cr "$RUNNER_TEMP/sh-data.txt" "$RUNNER_TEMP/ps-file.txt"
+          diff --strip-trailing-cr "$RUNNER_TEMP/sh-data.txt" "$RUNNER_TEMP/ps-block.txt"

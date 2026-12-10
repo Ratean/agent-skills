@@ -1,0 +1,11 @@
+# Normalize text files to LF in the repository; checkouts get the platform's line endings unless set below.
+* text=auto
+
+# Run by sh and git, which need LF even in a Windows checkout.
+*.sh text eol=lf
+.githooks/* text eol=lf
+
+# PowerShell scripts: no fixed eol. Windows PowerShell 5.1 parses LF and CRLF alike, and the one-line
+# install downloads the LF copy from GitHub anyway (CI runs it that way); forcing CRLF would only make
+# macOS and Linux checkouts carry CRLF. Keep the file ASCII: 5.1 reads a .ps1 without BOM as ANSI.
+*.ps1 text

@@ -1,0 +1,9 @@
+{
+  "name": "Acme",
+  "logo": { "light": "logo.svg", "dark": "logo-dark.svg", "height": 28, "position": "start", "caption": true },
+  "colors": {
+    "light": { "accent": "#0047ab", "accent-soft": "#e3ecfa", "page": "#f4f6fb" },
+    "dark": { "accent": "#93c1ff", "accent-soft": "#1a2a44", "page": "#0f1622" }
+  },
+  "css": "extra.css"
+}

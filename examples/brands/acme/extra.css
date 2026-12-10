@@ -1,0 +1,2 @@
+/* Optional brand stylesheet for what the color tokens do not cover. Keep every selector under :root[data-brand]. */
+:root[data-brand] .brand-logo { border-radius: 4px; }

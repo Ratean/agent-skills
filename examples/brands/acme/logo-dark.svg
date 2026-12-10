@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 32" role="img" aria-label="Acme">
+  <rect width="32" height="32" rx="7" fill="#93c1ff"/>
+  <path d="M16 6 26 26H6Z" fill="none" stroke="#0f1622" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="16" cy="20" r="2.5" fill="#0f1622"/>
+  <text x="42" y="23.5" fill="#e8eefc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.3">Acme</text>
+</svg>

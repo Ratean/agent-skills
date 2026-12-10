@@ -1,0 +1,5 @@
+interface:
+  display_name: "Web Asset Generation"
+  short_description: "Create production-ready visual web assets"
+  brand_color: "#EA580C"
+  default_prompt: "Use $web-asset-generation to create and package justified visual web assets."

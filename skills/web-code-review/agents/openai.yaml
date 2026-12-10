@@ -1,0 +1,5 @@
+interface:
+  display_name: "Web Code Review"
+  short_description: "Review web changes against approved behavior"
+  brand_color: "#DC2626"
+  default_prompt: "Use $web-code-review to review this web change against its approved contract."

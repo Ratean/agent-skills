@@ -1,0 +1,109 @@
+{
+  "repository": "Ratean/agent-skills",
+  "skills": {
+    "spec": { "requires": ["spec-shell"] },
+    "spec-shell": { "requires": [] },
+    "ticket-spec": { "requires": ["spec", "spec-shell"] },
+    "code-review": { "requires": ["contract-and-schema-design", "java-kotlin-development", "spec-shell", "test"] },
+    "investigation": { "requires": [] },
+    "java-kotlin-development": { "requires": ["contract-and-schema-design", "investigation", "spec-shell"] },
+    "test": { "requires": [] },
+    "contract-and-schema-design": { "requires": ["investigation", "java-kotlin-development"] },
+    "web-development": { "requires": ["spec-shell"] },
+    "web-test": { "requires": [] },
+    "web-code-review": { "requires": [] },
+    "web-product-design": { "requires": ["spec-shell"] },
+    "web-asset-generation": { "requires": [] },
+    "kotlin-multiplatform-development": { "requires": ["spec-shell"] },
+    "kotlin-multiplatform-test": { "requires": ["spec-shell"] },
+    "mobile-code-review": { "requires": ["kotlin-multiplatform-development", "kotlin-multiplatform-test", "spec-shell"] },
+    "mobile-product-design": { "requires": ["spec-shell"] },
+    "mobile-asset-generation": { "requires": [] }
+  },
+  "dependencies": [
+    {
+      "name": "grilling",
+      "repo": "mattpocock/skills",
+      "path": "skills/productivity/grilling",
+      "required_by": ["spec", "spec-shell"],
+      "optional_for": []
+    },
+    {
+      "name": "frontend-design",
+      "repo": "anthropics/skills",
+      "path": "skills/frontend-design",
+      "required_by": [],
+      "optional_for": ["web-development", "web-product-design"]
+    },
+    {
+      "name": "playwright",
+      "repo": "openai/skills",
+      "path": "skills/.curated/playwright",
+      "required_by": [],
+      "optional_for": ["web-development", "web-product-design"]
+    },
+    {
+      "name": "design-system-patterns",
+      "repo": "wshobson/agents",
+      "path": "plugins/ui-design/skills/design-system-patterns",
+      "required_by": [],
+      "optional_for": ["web-development", "web-product-design"]
+    },
+    {
+      "name": "interaction-design",
+      "repo": "wshobson/agents",
+      "path": "plugins/ui-design/skills/interaction-design",
+      "required_by": [],
+      "optional_for": ["web-development", "web-product-design"]
+    },
+    {
+      "name": "web-component-design",
+      "repo": "wshobson/agents",
+      "path": "plugins/ui-design/skills/web-component-design",
+      "required_by": [],
+      "optional_for": ["web-development"]
+    },
+    {
+      "name": "web-design-guidelines",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/web-design-guidelines",
+      "required_by": [],
+      "optional_for": ["web-product-design"]
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/react-best-practices",
+      "required_by": [],
+      "optional_for": ["web-development"]
+    },
+    {
+      "name": "vercel-composition-patterns",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/composition-patterns",
+      "required_by": [],
+      "optional_for": ["web-development"]
+    },
+    {
+      "name": "mobile-app-ui-design",
+      "repo": "ceorkm/mobile-app-ui-design",
+      "path": ".",
+      "required_by": [],
+      "optional_for": ["mobile-product-design"]
+    },
+    {
+      "name": "ios-design-guidelines",
+      "repo": "ehmo/platform-design-skills",
+      "path": "skills/ios",
+      "required_by": [],
+      "optional_for": ["mobile-product-design"]
+    },
+    {
+      "name": "android-design-guidelines",
+      "repo": "ehmo/platform-design-skills",
+      "path": "skills/android",
+      "required_by": [],
+      "optional_for": ["mobile-product-design"]
+    }
+  ]
+}
