@@ -51,25 +51,29 @@ skill contract-and-schema-design investigation,java-kotlin-development
 skill web-development spec-shell
 skill web-test -
 skill web-code-review -
-skill web-product-design spec-shell
+skill product-design spec-shell
 skill web-asset-generation -
 skill kotlin-multiplatform-development spec-shell
 skill kotlin-multiplatform-test spec-shell
 skill mobile-code-review kotlin-multiplatform-development,kotlin-multiplatform-test,spec-shell
-skill mobile-product-design spec-shell
 skill mobile-asset-generation -
 dep grilling mattpocock/skills skills/productivity/grilling spec,spec-shell -
-dep frontend-design anthropics/skills skills/frontend-design - web-development,web-product-design
-dep playwright openai/skills skills/.curated/playwright - web-development,web-product-design
-dep design-system-patterns wshobson/agents plugins/ui-design/skills/design-system-patterns - web-development,web-product-design
-dep interaction-design wshobson/agents plugins/ui-design/skills/interaction-design - web-development,web-product-design
+dep frontend-design anthropics/skills skills/frontend-design - web-development,product-design
+dep playwright openai/skills skills/.curated/playwright - web-development,product-design
+dep design-system-patterns wshobson/agents plugins/ui-design/skills/design-system-patterns - web-development
+dep interaction-design wshobson/agents plugins/ui-design/skills/interaction-design - web-development
 dep web-component-design wshobson/agents plugins/ui-design/skills/web-component-design - web-development
-dep web-design-guidelines vercel-labs/agent-skills skills/web-design-guidelines - web-product-design
+dep web-design-guidelines vercel-labs/agent-skills skills/web-design-guidelines - product-design
 dep vercel-react-best-practices vercel-labs/agent-skills skills/react-best-practices - web-development
 dep vercel-composition-patterns vercel-labs/agent-skills skills/composition-patterns - web-development
-dep mobile-app-ui-design ceorkm/mobile-app-ui-design . - mobile-product-design
-dep ios-design-guidelines ehmo/platform-design-skills skills/ios - mobile-product-design
-dep android-design-guidelines ehmo/platform-design-skills skills/android - mobile-product-design
+dep ios-design-guidelines ehmo/platform-design-skills skills/ios - product-design
+dep android-design-guidelines ehmo/platform-design-skills skills/android - product-design
+dep impeccable pbakaus/impeccable .agents/skills/impeccable - product-design
+dep ui-research emilkowalski/skills skills/ui-research - product-design
+dep break-ui emilkowalski/skills skills/break-ui - product-design
+dep emil-design-eng emilkowalski/skills skills/emil-design-eng - product-design
+dep mobile-design-ios ivan-magda/mobile-design-skills plugin/skills/mobile-design-ios - product-design
+dep mobile-design-android ivan-magda/mobile-design-skills plugin/skills/mobile-design-android - product-design
 '
 # END GENERATED DATA
 

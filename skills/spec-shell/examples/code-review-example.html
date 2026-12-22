@@ -2043,7 +2043,7 @@
         const savedLanguage = read("language");
         setLanguage(languages.includes(savedLanguage) ? savedLanguage : languages[0]);
         const savedTheme = read("theme");
-        setTheme(savedTheme === "dark" || (savedTheme === null && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light");
+        setTheme(savedTheme === "dark" ? "dark" : "light");
         if (!navigate(readHash())) navigate(pages[0].id);
       }
 

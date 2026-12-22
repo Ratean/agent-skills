@@ -72,12 +72,11 @@ $EmbeddedData = @'
     "web-development": { "requires": ["spec-shell"] },
     "web-test": { "requires": [] },
     "web-code-review": { "requires": [] },
-    "web-product-design": { "requires": ["spec-shell"] },
+    "product-design": { "requires": ["spec-shell"] },
     "web-asset-generation": { "requires": [] },
     "kotlin-multiplatform-development": { "requires": ["spec-shell"] },
     "kotlin-multiplatform-test": { "requires": ["spec-shell"] },
     "mobile-code-review": { "requires": ["kotlin-multiplatform-development", "kotlin-multiplatform-test", "spec-shell"] },
-    "mobile-product-design": { "requires": ["spec-shell"] },
     "mobile-asset-generation": { "requires": [] }
   },
   "dependencies": [
@@ -93,28 +92,28 @@ $EmbeddedData = @'
       "repo": "anthropics/skills",
       "path": "skills/frontend-design",
       "required_by": [],
-      "optional_for": ["web-development", "web-product-design"]
+      "optional_for": ["web-development", "product-design"]
     },
     {
       "name": "playwright",
       "repo": "openai/skills",
       "path": "skills/.curated/playwright",
       "required_by": [],
-      "optional_for": ["web-development", "web-product-design"]
+      "optional_for": ["web-development", "product-design"]
     },
     {
       "name": "design-system-patterns",
       "repo": "wshobson/agents",
       "path": "plugins/ui-design/skills/design-system-patterns",
       "required_by": [],
-      "optional_for": ["web-development", "web-product-design"]
+      "optional_for": ["web-development"]
     },
     {
       "name": "interaction-design",
       "repo": "wshobson/agents",
       "path": "plugins/ui-design/skills/interaction-design",
       "required_by": [],
-      "optional_for": ["web-development", "web-product-design"]
+      "optional_for": ["web-development"]
     },
     {
       "name": "web-component-design",
@@ -128,7 +127,7 @@ $EmbeddedData = @'
       "repo": "vercel-labs/agent-skills",
       "path": "skills/web-design-guidelines",
       "required_by": [],
-      "optional_for": ["web-product-design"]
+      "optional_for": ["product-design"]
     },
     {
       "name": "vercel-react-best-practices",
@@ -145,25 +144,60 @@ $EmbeddedData = @'
       "optional_for": ["web-development"]
     },
     {
-      "name": "mobile-app-ui-design",
-      "repo": "ceorkm/mobile-app-ui-design",
-      "path": ".",
-      "required_by": [],
-      "optional_for": ["mobile-product-design"]
-    },
-    {
       "name": "ios-design-guidelines",
       "repo": "ehmo/platform-design-skills",
       "path": "skills/ios",
       "required_by": [],
-      "optional_for": ["mobile-product-design"]
+      "optional_for": ["product-design"]
     },
     {
       "name": "android-design-guidelines",
       "repo": "ehmo/platform-design-skills",
       "path": "skills/android",
       "required_by": [],
-      "optional_for": ["mobile-product-design"]
+      "optional_for": ["product-design"]
+    },
+    {
+      "name": "impeccable",
+      "repo": "pbakaus/impeccable",
+      "path": ".agents/skills/impeccable",
+      "required_by": [],
+      "optional_for": ["product-design"]
+    },
+    {
+      "name": "ui-research",
+      "repo": "emilkowalski/skills",
+      "path": "skills/ui-research",
+      "required_by": [],
+      "optional_for": ["product-design"]
+    },
+    {
+      "name": "break-ui",
+      "repo": "emilkowalski/skills",
+      "path": "skills/break-ui",
+      "required_by": [],
+      "optional_for": ["product-design"]
+    },
+    {
+      "name": "emil-design-eng",
+      "repo": "emilkowalski/skills",
+      "path": "skills/emil-design-eng",
+      "required_by": [],
+      "optional_for": ["product-design"]
+    },
+    {
+      "name": "mobile-design-ios",
+      "repo": "ivan-magda/mobile-design-skills",
+      "path": "plugin/skills/mobile-design-ios",
+      "required_by": [],
+      "optional_for": ["product-design"]
+    },
+    {
+      "name": "mobile-design-android",
+      "repo": "ivan-magda/mobile-design-skills",
+      "path": "plugin/skills/mobile-design-android",
+      "required_by": [],
+      "optional_for": ["product-design"]
     }
   ]
 }

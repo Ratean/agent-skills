@@ -194,15 +194,15 @@ class LanguageAndBrandTest(unittest.TestCase):
 
     def test_defaults_without_any_configuration(self):
         config, sources, _, _ = load_config(self.root)
-        self.assertEqual((config["languages"], config["brand"], config["design"]["tool"], sources), (["en"], None, "none", []))
+        self.assertEqual((config["languages"], config["brand"], config["design"]["tool"], sources), (["en"], None, "figma", []))
 
     def test_project_entries_and_project_file_override_the_user_file(self):
         project = self.root / "work" / "acme" / "service"
         project.mkdir(parents=True)
-        self.write("user/config.json", {"languages": ["en", "ru"], "design": {"tool": "figma"},
+        self.write("user/config.json", {"languages": ["en", "ru"], "design": {"tool": "claude-design"},
                                         "projects": [{"match": str(self.root / "work" / "acme" / "**"), "brand": "acme"}]})
         config, _, _, _ = load_config(project)
-        self.assertEqual((config["languages"], config["brand"], config["design"]["tool"]), (["en", "ru"], "acme", "figma"))
+        self.assertEqual((config["languages"], config["brand"], config["design"]["tool"]), (["en", "ru"], "acme", "claude-design"))
         self.write("work/acme/.agent-skills/config.json", {"languages": ["de"]})
         self.assertEqual(load_config(project)[0]["languages"], ["de"])
         self.assertEqual(load_config(self.root)[0]["brand"], None)

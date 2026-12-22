@@ -15,12 +15,11 @@ Skills for specification-driven feature work with coding agents. They interview 
 | `web-development` | Web application code: React, Next.js, Vite, Vue, Svelte | optional: `vercel-react-best-practices`, `vercel-composition-patterns`, `web-component-design`, `frontend-design`, `design-system-patterns`, `interaction-design`, `playwright` |
 | `web-test` | Web tests: unit, component, integration, end-to-end | |
 | `web-code-review` | Web code review against approved behavior and runtime evidence | |
-| `web-product-design` | Responsive web UX and visual design in the configured design tool | optional: `frontend-design`, `design-system-patterns`, `interaction-design`, `web-design-guidelines`, `playwright` |
+| `product-design` | Interface design for web and Android/iOS: brief, references, several directions to choose from, states and worst-case data, critique, approval, visual acceptance, `DESIGN.md` | optional: `frontend-design`, `impeccable`, `ui-research`, `break-ui`, `emil-design-eng`, `web-design-guidelines`, `playwright`, `mobile-design-ios`, `mobile-design-android`, `ios-design-guidelines`, `android-design-guidelines` |
 | `web-asset-generation` | Illustrations, icons and other image assets for web apps | |
 | `kotlin-multiplatform-development` | Kotlin Multiplatform and Compose Multiplatform code for Android and iOS | |
 | `kotlin-multiplatform-test` | Tests for Kotlin Multiplatform apps | |
 | `mobile-code-review` | Kotlin Multiplatform code review | |
-| `mobile-product-design` | Mobile UX and visual design for Android and iOS | optional: `mobile-app-ui-design`, `ios-design-guidelines`, `android-design-guidelines` |
 | `mobile-asset-generation` | Illustrations, icons and app icons for Android and iOS | |
 
 Skills link to each other by relative path (`../spec-shell/...`), so installing one with the installers below also installs the skills it links to; many of them use `spec-shell`, and through it `grilling`. [dependencies.json](dependencies.json) records all of this. Third-party skills are never copied into this repository; the installers fetch them from their own sources:
@@ -32,7 +31,9 @@ Skills link to each other by relative path (`../spec-shell/...`), so installing 
 | `playwright` | [openai/skills](https://github.com/openai/skills) |
 | `design-system-patterns`, `interaction-design`, `web-component-design` | [wshobson/agents](https://github.com/wshobson/agents) |
 | `web-design-guidelines`, `vercel-react-best-practices`, `vercel-composition-patterns` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) |
-| `mobile-app-ui-design` | [ceorkm/mobile-app-ui-design](https://github.com/ceorkm/mobile-app-ui-design) |
+| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
+| `ui-research`, `break-ui`, `emil-design-eng` | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
+| `mobile-design-ios`, `mobile-design-android` | [ivan-magda/mobile-design-skills](https://github.com/ivan-magda/mobile-design-skills) |
 | `ios-design-guidelines`, `android-design-guidelines` | [ehmo/platform-design-skills](https://github.com/ehmo/platform-design-skills) |
 
 ## Install
@@ -84,11 +85,11 @@ The skills are plain Markdown plus a few Python 3.9+ scripts that use only the s
 
 ## Configuration
 
-Optional. Without a configuration documents are English, unbranded and have no separate design tool. Settings live in `~/.config/agent-skills/config.json` (or `$AGENT_SKILLS_CONFIG`, or `$XDG_CONFIG_HOME/agent-skills/config.json` when `XDG_CONFIG_HOME` is set), with per-project overrides in its `projects` list or in a project's `.agent-skills/config.json`:
+Optional. Without a configuration documents are English, unbranded and use Figma as the design tool. Settings live in `~/.config/agent-skills/config.json` (or `$AGENT_SKILLS_CONFIG`, or `$XDG_CONFIG_HOME/agent-skills/config.json` when `XDG_CONFIG_HOME` is set), with per-project overrides in its `projects` list or in a project's `.agent-skills/config.json`:
 
 - `languages`: the languages every document is written in, for example `["en", "de"]`;
 - `brand`: a brand pack with your logo and colors;
-- `design.tool`: where UI design lives: `figma`, `penpot`, `sketch`, `code`, `other` or `none`.
+- `design.tool`: the tool you design in, by any name (default `figma`); `code` for a prototype in the repository, `none` for a written description;
 - `structure`: your code layout per area (`backend`, `web`, `mobile`), as a Markdown file the development and review skills follow for new code; see [examples/structures/backend-layered.md](examples/structures/backend-layered.md).
 
 See [examples/config.json](examples/config.json) and the full reference in [skills/spec-shell/configuration.md](skills/spec-shell/configuration.md). `python3 <skills directory>/spec-shell/scripts/html_shell.py config` (for example `~/.agents/skills` or `~/.claude/skills`) prints what applies to the current directory.

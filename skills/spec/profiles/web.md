@@ -61,7 +61,7 @@ Prefer a route, user flow, component boundary, state/data boundary, browser inte
 
 # Design
 
-New or substantially changed UI goes through `web-product-design` when installed, otherwise the repository's own design conventions, and the [design step](../references/workspace.md#design-and-visual-evidence). Its approved design is a readiness prerequisite; do not invent visual behavior in a specification.
+New or substantially changed UI goes through `product-design` when installed, otherwise the repository's own design conventions, and the [design step](../references/workspace.md#design-and-visual-evidence). Its approved design is a readiness prerequisite; do not invent visual behavior in a specification.
 
 # Planning
 
@@ -85,4 +85,4 @@ Choose validation evidence by risk:
 
 - Apply `web-development` to production code and the focused tests the approved change requires, and `web-test` to a separately approved test-only phase, when installed; otherwise follow the repository's own conventions.
 - Run the step's exact automated and browser validation. For UI changes capture the approved responsive screenshot matrix and include current evidence in the review.
-- Apply `web-code-review` when installed, otherwise the repository's own review conventions, as local self-review of the full step diff, approved behavior, code, runtime, accessibility, visual evidence, and step DoD. For UI changes this review issues `VISUAL_ACCEPTED` or another visual verdict from the `web-product-design` visual acceptance workflow.
+- Apply `web-code-review` when installed, otherwise the repository's own review conventions, as local self-review of the full step diff, approved behavior, code, runtime, accessibility, visual evidence, and step DoD. For UI changes this review issues `VISUAL_ACCEPTED` or another visual verdict from the `product-design` visual acceptance workflow.

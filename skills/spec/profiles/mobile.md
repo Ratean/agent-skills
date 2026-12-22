@@ -62,7 +62,7 @@ Prefer a route, screen, navigation flow, shared use case/state holder, platform 
 
 # Design
 
-New or substantially changed UI goes through `mobile-product-design` when installed, otherwise the repository's own design conventions, and the [design step](../references/workspace.md#design-and-visual-evidence). Its approved design is a readiness prerequisite and the visual source of truth; do not invent visual behavior in a specification or a step.
+New or substantially changed UI goes through `product-design` when installed, otherwise the repository's own design conventions, and the [design step](../references/workspace.md#design-and-visual-evidence). Its approved design is a readiness prerequisite and the visual source of truth; do not invent visual behavior in a specification or a step.
 
 # Planning
 
@@ -89,4 +89,4 @@ Consider these dependencies without forcing them when the project differs:
 
 - Use `kotlin-multiplatform-development` for production code and `kotlin-multiplatform-test` for tests included in the authorized scope when installed; otherwise follow the repository's own conventions.
 - After the step's code, tests, validation, and spec/design synchronization, capture its risk-based screenshot matrix for UI changes with current Android/iOS evidence for affected platform and configuration rows.
-- Apply `mobile-code-review` when installed, otherwise the repository's own review conventions, as local self-review of the approved step, the full step diff, affected spec/design artifacts, exact validation commands and results, required visual evidence, and earlier findings with their resolution evidence. For UI changes this review issues `VISUAL_ACCEPTED` or another visual verdict from the `mobile-product-design` design gates.
+- Apply `mobile-code-review` when installed, otherwise the repository's own review conventions, as local self-review of the approved step, the full step diff, affected spec/design artifacts, exact validation commands and results, required visual evidence, and earlier findings with their resolution evidence. For UI changes this review issues `VISUAL_ACCEPTED` or another visual verdict from the `product-design` visual acceptance workflow.

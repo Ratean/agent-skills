@@ -36,7 +36,7 @@ VARIANTS = {
 # Names used by earlier versions of the shell.
 ALIASES = {"backend": "spec", "unbranded": "ticket"}
 
-DEFAULTS = {"languages": ["en"], "brand": None, "design": {"tool": "none", "notes": ""}, "structure": {}}
+DEFAULTS = {"languages": ["en"], "brand": None, "design": {"tool": "figma", "notes": ""}, "structure": {}}
 LANGUAGE = re.compile(r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*")
 COLOR_TOKENS = (
     "paper", "page", "well", "ink", "muted", "line", "strong-line", "accent", "accent-soft", "on-accent", "focus",

@@ -2,7 +2,7 @@
 name: spec-shell
 description: Shared HTML document shell, configuration and brand packs used by the spec, ticket-spec and code-review skills. Use when one of those skills tells you to stamp or check an HTML document, when setting up the document languages, brand pack (logo and colors) or design tool for these skills, or when changing the shell itself. Not a workflow of its own.
 metadata:
-  version: "1.0"
+  version: "2.0"
 ---
 
 # Spec Shell

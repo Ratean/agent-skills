@@ -19,7 +19,7 @@ Settings are merged in this order; a later source overrides an earlier one, key 
 {
   "languages": ["en"],
   "brand": null,
-  "design": { "tool": "none", "notes": "" },
+  "design": { "tool": "figma", "notes": "" },
   "structure": { "backend": "structures/backend.md" },
   "projects": [
     { "match": "~/work/acme/**", "brand": "acme", "languages": ["en", "de"] }
@@ -31,8 +31,8 @@ Settings are merged in this order; a later source overrides an earlier one, key 
 | --- | --- | --- |
 | `languages` | `["en"]` | Languages every HTML document is written in, as BCP 47 codes (`en`, `ru`, `de`, `pt-BR`). The first one is shown when a reader opens the document. One language hides the language switch. Write every prose text in every listed language. |
 | `brand` | `null` | A brand pack for HTML documents: a name looked up in the brand directories, or a path to a brand pack directory; a relative path is resolved against the directory of the file that sets it. `null` uses the neutral built-in look. |
-| `design.tool` | `"none"` | Where UI design for a feature lives: `figma`, `penpot`, `sketch`, `code` (a runnable prototype in the repository), `other` (described in `design.notes`), or `none` (no visual design step; describe the UI in the specification). |
-| `design.notes` | `""` | Free text for the design step: file links, team conventions, the tool's name when `tool` is `other`. |
+| `design.tool` | `"figma"` | The tool the user designs in, by name: any value, for example `figma`, `penpot`, or `claude-design`. `code` means a runnable prototype in the repository; `none` means the design is described in the specification. |
+| `design.notes` | `""` | Free text for the design step: file links and team conventions. |
 | `structure` | `{}` | The code layout for new code, per area: `backend`, `web`, `mobile`. A value is a path to a Markdown file that describes the layout (relative paths are read from the folder of the file that sets them), or the description itself as a string. The development and review skills follow it after the existing project's own structure; without it they apply only their general principles. A layout file names the folders or packages, what belongs in each, how a feature is sliced, and any limits such as classes per package. |
 | `projects` | `[]` | Per-project overrides kept in the user file, so a team's settings need no file in the team's repository. `match` is a glob against the absolute project directory; `~` expands to the home directory. Every other key in an entry overrides the same key above. |
 

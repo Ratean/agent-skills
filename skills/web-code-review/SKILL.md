@@ -2,7 +2,7 @@
 name: web-code-review
 description: Review web application changes against approved behavior, repository rules, and current runtime evidence. Use for TypeScript, JavaScript, React, Next.js, Vite, Vue, Svelte, CSS, browser interactions, APIs, state/data flows, accessibility, performance, tests, visual evidence, and mandatory post-implementation acceptance. For Java or Kotlin code use `code-review` (backend) or `mobile-code-review` (Kotlin Multiplatform).
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Purpose
@@ -85,7 +85,7 @@ For ordinary review requests without a spec step, present findings first and sta
 - Verify tests would fail for the relevant defect and assert observable behavior.
 - Match tests and browser evidence to every changed risk surface.
 - Check exact command results, console/network status, screenshots, and unverified environments.
-- For a UI-changing step, this review issues the visual verdict: review the current screenshot manifest and browser evidence directly against the approved design with the `web-product-design` visual validation checks, and record one of its visual verdicts (`VISUAL_ACCEPTED`, `VISUAL_FIX_REQUIRED`, `SCREENSHOT_REQUIRED`, `DESIGN_SYNC_REQUIRED`, or `USER_DECISION_REQUIRED`) in the step DoD before the step verdict. A separate visual reviewer is not required.
+- For a UI-changing step, this review issues the visual verdict: review the current screenshot manifest and browser evidence directly against the approved design with the `product-design` review checklist, and record one of its visual verdicts (`VISUAL_ACCEPTED`, `VISUAL_FIX_REQUIRED`, `SCREENSHOT_REQUIRED`, `DESIGN_SYNC_REQUIRED`, or `USER_DECISION_REQUIRED`) in the step DoD before the step verdict. A separate visual reviewer is not required.
 - Do not treat build success as proof of browser behavior.
 
 ## 4. Inspect Structure And Reuse

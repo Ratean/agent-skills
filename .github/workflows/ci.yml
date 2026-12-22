@@ -95,7 +95,7 @@ jobs:
         run: |
           powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -DryRun
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -DryRun -Skill mobile-product-design -Target "$env:RUNNER_TEMP\skills"
+          powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -DryRun -Skill product-design -Target "$env:RUNNER_TEMP\skills"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Installer as a script block, as the README runs it (Windows PowerShell 5.1)
         shell: powershell
