@@ -2,7 +2,7 @@
 name: spec
 description: Write and maintain feature specifications as one self-contained HTML document per feature or active change, for backend, web, and mobile (Kotlin Multiplatform) projects, including full-stack features. Use for new features, active changes, requirements and test-case grilling, reviewable implementation plans, executing an approved plan one authorized substep at a time, synchronizing a spec with implemented behavior, or checking code against a spec. Never starts coding automatically.
 metadata:
-  version: "2.0"
+  version: "2.1"
 ---
 
 # Purpose and Boundaries

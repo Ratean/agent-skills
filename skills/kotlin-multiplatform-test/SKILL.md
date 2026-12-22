@@ -1,8 +1,8 @@
 ---
 name: kotlin-multiplatform-test
-description: Write and modify tests for Kotlin Multiplatform and Compose Multiplatform mobile applications targeting Android and iOS. Use for commonTest, platform tests, coroutine and Flow behavior, state holders, repositories, expect/actual adapters, Compose UI semantics, navigation, lifecycle, permissions, persistence, and cross-platform contract coverage. For Java or Kotlin backend tests use `test`.
+description: Write and modify tests for Kotlin Multiplatform and Compose Multiplatform mobile applications targeting Android and iOS. Use for commonTest, platform tests, coroutine and Flow behavior, state holders, repositories, expect/actual adapters, Compose UI semantics, navigation, lifecycle, permissions, persistence, and cross-platform contract coverage, and for running automated UI flows (such as Maestro) on Android emulators, iOS simulators, or devices. For Java or Kotlin backend tests use `test`.
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Scope
@@ -88,6 +88,17 @@ Implement only explicitly requested or approved KMP mobile test changes.
 - Make relevant inputs and expected outputs explicit.
 - Avoid generic test utilities without repeated, proven need.
 - Do not expose or add production APIs only for tests.
+
+# Device and Simulator Runs
+
+Build, boot, and install often cost more than the scenarios themselves, so settle what can be seen by eye before starting automated flows. A request only to run existing flows authorizes the run, not test or production changes.
+
+1. **Walkthrough first.** For new or changed UI, open every affected screen and state once on each affected platform, including its gestures and, where text or layout changed, the largest supported text size. Compare it with the approved design and fix all findings together. Start automated flows when no known finding remains.
+2. **Independent flows.** Split a new flow by screen or user goal, each starting from its own clean state, so one failure leaves the other results usable.
+3. **Affected scope only.** Select the flows the change affects. Run them in the default configuration; check dark theme and large text only on screens whose colors, text, or layout changed, not by replaying every flow in each configuration.
+4. **One run for the affected platforms.** When shared code or both platforms changed, run Android and iOS in one command, in parallel if the project's runner and the machine support it. When only platform-specific code changed, run that platform and report the other as not run. State the expected duration from earlier reports before starting; without reports, say it is unknown and record the actual duration for next time.
+5. **Rerun what failed and what the fix touched.** After a failure, collect every failure of that run and fix them together. Then repeat, per platform and configuration, the flows without a passing result and the passed flows whose screens or shared code the fixes changed. An earlier pass stays valid only when no later change affects it.
+6. **Overrun means diagnosis.** When a run takes about three times its expected duration, or stops making progress when no estimate exists, stop it and find the cause in evidence (host sleep log, load, device and runner logs) before starting another. Report a cause to the user only after that evidence confirms it; until then call it a hypothesis.
 
 # Validation and Completion
 

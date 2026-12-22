@@ -2,7 +2,7 @@
 name: mobile-code-review
 description: Review Kotlin Multiplatform and Compose Multiplatform mobile changes for Android and iOS. Use for pull requests, diffs, and mandatory self-review covering correctness, source-set purity, state and lifecycle, coroutines and Flow, Compose behavior, navigation, accessibility, platform parity, persistence, integrations, performance, tests, and specification Definition of Done. For Java or Kotlin backend services use `code-review`.
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Scope
@@ -90,13 +90,13 @@ Review KMP and Compose mobile changes. Remain read-only.
 
 - Verify coverage for new behavior, regressions, state transitions, cancellation, failures, platform adapters, and UI semantics.
 - Flag tests that assert implementation details, rely on sleeps or wall time, or claim cross-platform behavior from only one target.
-- Verify exact reported Gradle tasks and platform validation against the affected surface.
+- Verify exact reported Gradle tasks and platform validation against the affected surface. Treat a passed UI flow as stale when a later fix changed its screens or the shared code it uses.
 - Check every spec Definition of Done item against code, tests, and concrete validation evidence.
 
 ## Design and Visual Evidence
 
 - For normal UI-changing steps, verify `DESIGN_APPROVED` and review the current screenshot manifest and Android/iOS visual evidence directly. This review issues the visual verdict: apply the `product-design` review checklist and record one of its visual verdicts (`VISUAL_ACCEPTED`, `VISUAL_FIX_REQUIRED`, `SCREENSHOT_REQUIRED`, `DESIGN_SYNC_REQUIRED`, or `USER_DECISION_REQUIRED`) in the step DoD before the step verdict. A separate visual reviewer is not required.
-- Ensure screenshot evidence matches the reviewed build/ref, state, platform, theme, font scale, locale, and device/size required by the approved matrix.
+- Ensure screenshot evidence comes from the reviewed build, or from an earlier one with no later change affecting that screen, state, or configuration, and matches the state, platform, theme, font scale, locale, and device/size required by the approved matrix.
 - Do not require pixel-identical Android/iOS output; verify approved shared intent and explicit platform differences.
 - Missing or stale required visual evidence blocks `STEP_ACCEPTED` and normally requires `VALIDATION_REQUIRED` unless code/design defects require a stronger verdict.
 

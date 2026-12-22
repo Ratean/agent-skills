@@ -2,7 +2,7 @@
 name: product-design
 description: Design product interfaces for web and for Android/iOS apps (Kotlin and Compose Multiplatform), from brief to approved design and visual acceptance. Use for new or substantially changed screens, flows, dashboards, forms, editors, navigation, onboarding, and component or design-system changes; for exploring several visual directions, critiquing or polishing an existing screen, checking states, accessibility and worst-case data, writing or updating DESIGN.md, and comparing an implemented UI with its approved design. Works with any design tool.
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Purpose

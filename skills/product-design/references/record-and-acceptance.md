@@ -54,7 +54,7 @@ One file per application, at its root, describes the visual system for every fut
 
 Review the implemented UI, never the source alone.
 
-1. Capture each row of the evidence table from the exact build under review. Store screenshots in `evidence/visual/<step-id>/` beside `spec.html`, with a `manifest.md` naming the screen, state, platform or width, configuration, build, file, and matching design location for each row.
+1. Capture each row of the evidence table from the build under review. A capture from an earlier build of the same work is still current when no later change affects its screen, state, or configuration; record the build it came from. When unsure, capture again. Store screenshots in `evidence/visual/<step-id>/` beside `spec.html`, with a `manifest.md` naming the screen, state, platform or width, configuration, build, file, and matching design location for each row.
 2. Compare each screenshot with the approved design, then go through the [review checklist](craft.md#review-checklist).
 3. Try the flow: keyboard or gestures, focus or reading order, the main action, one error, and one recovery. Screenshots do not prove behavior.
 4. Give exactly one verdict:

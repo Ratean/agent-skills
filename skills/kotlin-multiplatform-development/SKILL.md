@@ -2,7 +2,7 @@
 name: kotlin-multiplatform-development
 description: Write and modify approved Kotlin Multiplatform and Compose Multiplatform production code for Android and iOS. Use for KMP modules, source-set boundaries, shared domain/data/presentation logic, Compose UI, navigation, coroutines and Flow, expect/actual platform adapters, persistence, networking, permissions, and Gradle wiring in mobile projects. For Java or Kotlin backend services use `java-kotlin-development`.
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Scope
@@ -124,8 +124,8 @@ Include evidence, the unresolved decision, viable options, a recommendation when
 - Run the narrowest relevant shared and platform compile tasks.
 - Run approved tests through `kotlin-multiplatform-test`.
 - Validate Android and iOS targets affected by the change; do not claim platform validation that did not run.
-- For UI changes, perform the approved Compose UI or manual device/simulator checks.
-- For UI-changing steps, capture the approved risk-based Android/iOS screenshot matrix from the exact validated build/ref and include it in the completion evidence.
+- For UI changes, compare the affected screens with the approved design on the device or simulator and fix the findings before running automated UI flows.
+- For UI-changing steps, capture the approved risk-based Android/iOS screenshot matrix from the validated build, reusing earlier captures only when no later change affects their screen, state, or configuration, and include it in the completion evidence.
 - Report exact commands, targets, devices/simulators, and any unverified surface.
 
 # Completion
