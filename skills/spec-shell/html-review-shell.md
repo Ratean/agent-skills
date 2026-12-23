@@ -17,9 +17,19 @@ A document has two layers. The **shell** is the page markup, the styles, and the
 ## Self-Review
 
 1. Run `python3 <spec-shell>/scripts/html_shell.py check <variant> <document>`. Readiness requires its confirmation that the document carries the approved shell. For a reported shell difference, run `apply` again; for a content-script finding, replace the direct page access with a component. The check also fails an ERD table without a `state` unless a relation links it to a marked table as context, and a `changed` table none of whose fields carries a `state`. Mark the change instead of removing the finding.
-2. Open the document offline at a regular and an ultrawide desktop size (for example, 1440 and 3440 px). In every document language and both themes, visit every tab and confirm it renders its content. When Contracts is present, check card selection, direct links, and variant expansion.
+2. Open the document offline at a phone size (for example, 390 px) and at a regular and an ultrawide desktop size (for example, 1440 and 3440 px). In every document language and both themes, visit every tab and confirm it renders its content. On the phone size, also confirm that every tab can be reached and that the page itself does not scroll sideways; only a diagram may. When Contracts is present, check card selection, direct links, and variant expansion.
 3. For each diagram viewer, check zoom in and out using buttons, trackpad pinch, and Command/Ctrl + wheel. Verify that the scale indicator updates, the rest of the page does not zoom, and ordinary scroll and drag still work. Distinguish simulated pinch events from a physical trackpad check.
 4. Report unavailable checks; claim conformance only for what was verified.
+
+## Showing the Document
+
+A reader may follow the conversation from a phone, where a path or link to a local file does not open. So when a document is ready for the user's review, give them the file itself:
+
+1. If the client can send a file or show an HTML preview in the conversation, send the HTML there, displayed inline when that is an option. Send it alone, without private companion files such as a ledger or workflow state.
+2. Also link the local file and add the short summary the calling skill asks for.
+3. If the client can do neither, say that the document opens only on the computer that holds it. Do not upload it to a hosting service or publish it as a page unless the user asks.
+
+Send it when it becomes ready for review and again after each revision the user is asked to review, not after every intermediate edit.
 
 ## Shell Changes
 
@@ -29,6 +39,7 @@ A kind module holds the components and styles of one document kind and is stampe
 
 Every shell version keeps these approved properties:
 
-- One sticky header row: identity on the left, all tabs beside it, the language and theme switches on the right.
+- One sticky header row: identity on the left, all tabs beside it, the language and theme switches on the right. On a narrow screen the tabs move to a second row, which scrolls sideways and stays visible while the first row scrolls away.
+- Comfortable reading on a phone: no sideways scrolling of the page, controls large enough for a finger, wrapped code, and tables of three or more columns shown as one labelled card per row.
 - The full available width with the shell's gutters, without a centered reading-width limit.
-- Diagram zoom by buttons, trackpad pinch, and Command/Ctrl + wheel. Over a diagram these inputs zoom the diagram while unmodified scrolling and drag-to-pan stay available.
+- Diagram zoom by buttons, trackpad pinch, two-finger pinch on a touch screen, and Command/Ctrl + wheel. Over a diagram these inputs zoom the diagram while unmodified scrolling and drag-to-pan stay available.

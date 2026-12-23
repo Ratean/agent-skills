@@ -18,6 +18,7 @@
       --bar: 3.75rem;
       --gutter: 2rem;
       font-size: 16px;
+      -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
       scroll-padding-top: calc(var(--bar) + 1.25rem);
     }
     :root[data-theme="dark"] {
@@ -152,6 +153,7 @@
     tbody tr:hover { background: color-mix(in srgb, var(--well) 60%, transparent); }
     td p + p { margin-top: .35rem; }
     td .refs { margin: 0; }
+    .cell-label { display: none; }
     .diagram { background: var(--page); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 1rem 1rem .85rem; margin-block: .8rem 1rem; }
     .diagram figcaption { margin-top: .7rem; font-size: .84rem; color: var(--muted); }
     .diagram-flow { display: flex; align-items: stretch; gap: .45rem; margin: 0; padding: 0; list-style: none; }
@@ -327,10 +329,30 @@
       :root { --gutter: 1.2rem; }
       .edge { min-width: 1.55rem; }
     }
+    /* Tabs get their own row; the row above them scrolls away, so only the tabs stay on screen. */
+    @media (max-width: 60rem) {
+      :root { --head: 3.4rem; --bar: 3rem; --stripe: 0px; }
+      :root[data-kind="ticket"] { --stripe: 3px; }
+      .toolbar { top: calc(-1 * (var(--head) + var(--stripe))); }
+      .toolbar-inner { grid-template: var(--head) var(--bar) / minmax(0, 1fr) auto; gap: 0 .75rem; }
+      .tablist { grid-area: 2 / 1 / 3 / -1; align-self: stretch; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter); overscroll-behavior-x: contain; }
+      .tablist.more-start { -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem); mask-image: linear-gradient(to right, transparent, #000 2.5rem); }
+      .tablist.more-end { -webkit-mask-image: linear-gradient(to left, transparent, #000 2.5rem); mask-image: linear-gradient(to left, transparent, #000 2.5rem); }
+      .tablist.more-start.more-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); }
+      .tablist button { height: 2.5rem; }
+    }
+    /* Finger-sized controls. */
+    @media (max-width: 46rem), (pointer: coarse) {
+      .lang-switch, .theme-switch { height: 2.5rem; }
+      .graph-tools button { width: 2.5rem; height: 2.5rem; }
+      .index a { padding: .48rem .85rem; }
+      .sql-tools button, .ticket-copy button { min-height: 2.6rem; }
+      .copy-fallback { font-size: 1rem; }
+    }
     @media (max-width: 46rem) {
-      :root { --gutter: 1rem; --bar: 3.4rem; }
+      :root { --gutter: 1rem; }
       .identity .family { display: none; }
-      .toolbar-inner { gap: .5rem; }
+      .toolbar-inner { column-gap: .5rem; }
       .intro-inner { padding-block: 1.1rem; }
       h1 { font-size: 1.82rem; }
       h2 { font-size: 1.42rem; }
@@ -350,6 +372,18 @@
       .pair-list dd + dt { margin-top: .42rem; }
       .detail-body { padding-inline: .7rem; }
       th, td { padding: .44rem .5rem; }
+      pre { padding: .75rem .8rem; }
+      pre code { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+      /* A table of three or more columns becomes one labelled card per row. */
+      .stacks { overflow: visible; border: 0; border-radius: 0; }
+      .stacks :is(table, tbody, tr, td) { display: block; }
+      .stacks thead { display: none; }
+      .stacks tr { border: 1px solid var(--line); border-radius: var(--radius-s); padding: .35rem .8rem; }
+      .stacks tbody tr + tr { margin-top: .6rem; }
+      .stacks td { padding: .4rem 0; }
+      .stacks td:empty, .stacks td:has(> .cell-label:only-child) { display: none; }
+      .stacks td + td { border-top: 1px solid var(--line); }
+      .stacks .cell-label { display: block; margin-bottom: .12rem; color: var(--muted); font-size: .71rem; font-weight: 740; letter-spacing: .05em; text-transform: uppercase; }
     }
     @media (max-width: 27rem) {
       .split { grid-template-columns: minmax(0,1fr); }

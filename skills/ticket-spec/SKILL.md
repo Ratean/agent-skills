@@ -2,7 +2,7 @@
 name: ticket-spec
 description: Draft, review, and publish self-contained Jira tasks and Trello cards from one HTML per full task or Epic, written in the configured document languages. Use explicit quick mode for a fileless title and short description; otherwise require a repository-grounded requirements/test-case grill. Requires separate item-specific publication permission. Does not plan implementation steps or write code.
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Purpose and Boundaries
@@ -92,8 +92,8 @@ Keep readiness and approval evidence in private workflow state, never in shareab
 
 ## 5. Obtain Approval and Publish Only with Permission
 
-Link only the HTML and a concise summary for review. Follow the [publication protocol](references/publication.md) for exact-content approval by language, in-place private ledger archive, separate permission to publish one item, pre-write freshness comparison, and verified outcome.
+[Show only the HTML in the conversation](../spec-shell/html-review-shell.md#showing-the-document) with a concise summary for review. Follow the [publication protocol](references/publication.md) for exact-content approval by language, in-place private ledger archive, separate permission to publish one item, pre-write freshness comparison, and verified outcome.
 
 Before resuming, read local service state and any active item ledger; for a child, also check its parent Epic for an affected reopened decision. Never infer missing approval from a status label, archived grill, or existing remote key. An unfinished or uncertain publication attempt requires read-only reconciliation before any new mutation.
 
-Drafting ends when the quick text is shown or the full workspace is internally ready and linked for review. Publication ends only after the independently authorized remote operation is verified. Do not publish another Epic item or retry a mutation under the same consumed permission.
+Drafting ends when the quick text is shown or the full workspace is internally ready and shown for review. Publication ends only after the independently authorized remote operation is verified. Do not publish another Epic item or retry a mutation under the same consumed permission.

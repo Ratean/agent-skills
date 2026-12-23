@@ -49,7 +49,7 @@ Follow the [mandatory HTML shell rules](../../spec-shell/html-review-shell.md) w
 
 Fill the content script and the `ticket-content` block with the confirmed shareable content and applicable tabs. Update a conforming `ticket.html` in place. The example illustrates components; requirements come only from the confirmed grill.
 
-Target desktop browsers. A dedicated mobile layout or version is not required.
+The document must read comfortably on a phone as well as on a desktop. The shell provides the phone layout; keep content fit for it with short table cells and column names, and do not put a layout into a table.
 
 Put the task description first. Include only applicable detail tabs: a flow with real outcomes and branches; changed contracts; affected data, using the [task-wide database overview](../../spec-shell/artifacts-and-traceability.md#html-database-overview) for relational changes; automated tests and acceptance. Keep meaningful confirmed exclusions and required unchanged dependencies where they explain the task. Remove empty or unaffected sections, placeholders, no-change rows, demo labels, and service metadata. Omit implementation steps, substeps, open questions, and manual test cases.
 

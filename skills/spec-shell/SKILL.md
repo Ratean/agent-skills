@@ -2,7 +2,7 @@
 name: spec-shell
 description: Shared HTML document shell, configuration and brand packs used by the spec, ticket-spec and code-review skills. Use when one of those skills tells you to stamp or check an HTML document, when setting up the document languages, brand pack (logo and colors) or design tool for these skills, or when changing the shell itself. Not a workflow of its own.
 metadata:
-  version: "2.0"
+  version: "2.1"
 ---
 
 # Spec Shell
@@ -12,7 +12,7 @@ Support skill for `spec`, `ticket-spec` and `code-review`. Install it next to th
 | Need | Read |
 | --- | --- |
 | Languages, brand pack, design tool, per-project settings | [configuration.md](configuration.md) |
-| Stamping and checking an HTML document | [html-review-shell.md](html-review-shell.md) |
+| Stamping, checking, and showing an HTML document | [html-review-shell.md](html-review-shell.md) |
 | Components for a document's content script | [html-shell-components.md](html-shell-components.md) |
 | Requirements and test-case interview, its ledger | [requirements-and-test-grill.md](requirements-and-test-grill.md), [requirements-grill-ledger.md](requirements-grill-ledger.md) |
 | IDs, traceability, shared artifact rules | [artifacts-and-traceability.md](artifacts-and-traceability.md) |

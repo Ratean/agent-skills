@@ -2,7 +2,7 @@
 name: spec
 description: Write and maintain feature specifications as one self-contained HTML document per feature or active change, for backend, web, and mobile (Kotlin Multiplatform) projects, including full-stack features. Use for new features, active changes, requirements and test-case grilling, reviewable implementation plans, executing an approved plan one authorized substep at a time, synchronizing a spec with implemented behavior, or checking code against a spec. Never starts coding automatically.
 metadata:
-  version: "2.1"
+  version: "2.2"
 ---
 
 # Purpose and Boundaries
@@ -98,7 +98,7 @@ Run the shared quality gate. Additionally check:
 
 Use `READY_FOR_APPROVAL`, `REVISION_REQUIRED`, or `USER_DECISION_REQUIRED`. Correct findings within confirmed scope and rerun focused self-review once; return material user-owned decisions to the grill and reconfirm the revised understanding before editing deliverables. Report remaining findings without starting another review process.
 
-Present the reviewed document and a concise revision summary. Record `SPEC_APPROVED` only after the user explicitly approves that revision. Verify ledger mapping and archive it in the same HTML. Do not repeat an unchanged recorded approval.
+[Show the reviewed document in the conversation](../spec-shell/html-review-shell.md#showing-the-document) with a concise revision summary. Record `SPEC_APPROVED` only after the user explicitly approves that revision. Verify ledger mapping and archive it in the same HTML. Do not repeat an unchanged recorded approval.
 
 Spec-only drafting ends with the reviewed document and a request for any outstanding approval. It does not require code, executed tests, screenshots of an unimplemented feature, or completed implementation steps.
 

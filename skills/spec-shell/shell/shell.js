@@ -159,14 +159,18 @@
       const block = (id, title, ...content) => h("section", { id, class: "block" }, h("h3", null, title), content);
       const pairs = rows => h("dl", { class: "pair-list" }, rows.map(([term, description]) => [h("dt", null, term), h("dd", null, description)]));
 
+      const copyOf = content => content instanceof Node ? content.cloneNode(true) : Array.isArray(content) ? content.map(copyOf) : content;
+
+      // On a phone, a table of three or more columns shows each row as a card, so every cell carries its column name.
       function table(cols, rows, label) {
+        const stacks = cols.length > 2;
         const inner = h("table", null,
           h("thead", null, h("tr", null, cols.map(col => h("th", { scope: "col" }, col)))),
           h("tbody", null, rows.map(row => {
             const { id, cells } = Array.isArray(row) ? { cells: row } : row;
-            return h("tr", { id }, cells.map(cell => h("td", null, cell)));
+            return h("tr", { id }, cells.map((cell, i) => h("td", null, stacks && cols[i] && h("span", { class: "cell-label" }, copyOf(cols[i])), cell)));
           })));
-        return named(h("div", { class: "table-scroll", tabindex: 0, role: "region" }, inner), label);
+        return named(h("div", { class: stacks ? "table-scroll stacks" : "table-scroll", tabindex: 0, role: "region" }, inner), label);
       }
 
       function detail(id, title, ...content) {
@@ -217,7 +221,7 @@
         const fit = control("maximize", "Fit diagram");
         const scaleLabel = named(h("output", { class: "mono" }, "100%"), "Diagram scale");
         const controls = named(h("div", { class: "graph-tools", role: "group" }, minus, scaleLabel, plus, fit), "Zoom and overview");
-        let current, zoom = 1, zoomMode = "read", drag, gestureScale = 1;
+        let current, zoom = 1, zoomMode = "read", drag, pinch, gestureScale = 1;
 
         function resize(newZoom, anchor) {
           const vw = viewport.clientWidth, vh = viewport.clientHeight;
@@ -278,14 +282,34 @@
           adjust(Math.exp(step), event);
         }, { passive: false });
 
-        // Safari supplies a cumulative scale instead of wheel deltas.
+        // Two fingers zoom the diagram, one finger scrolls it.
+        const spread = ([one, two]) => ({
+          distance: Math.hypot(one.clientX - two.clientX, one.clientY - two.clientY),
+          clientX: (one.clientX + two.clientX) / 2, clientY: (one.clientY + two.clientY) / 2
+        });
+        viewport.addEventListener("touchstart", event => {
+          pinch = event.touches.length === 2 ? spread(event.touches) : null;
+          if (pinch) event.preventDefault();
+        }, { passive: false });
+        viewport.addEventListener("touchmove", event => {
+          if (!pinch || event.touches.length !== 2) return;
+          event.preventDefault();
+          const next = spread(event.touches);
+          if (pinch.distance && next.distance) adjust(next.distance / pinch.distance, next);
+          viewport.scrollLeft += pinch.clientX - next.clientX;
+          viewport.scrollTop += pinch.clientY - next.clientY;
+          pinch = next;
+        }, { passive: false });
+        for (const type of ["touchend", "touchcancel"]) viewport.addEventListener(type, () => { pinch = null; });
+
+        // Desktop Safari supplies a cumulative scale instead of wheel deltas; on iOS the touch handlers above do the work.
         viewport.addEventListener("gesturestart", event => {
           event.preventDefault();
           gestureScale = 1;
         }, { passive: false });
         viewport.addEventListener("gesturechange", event => {
           event.preventDefault();
-          if (!Number.isFinite(event.scale) || event.scale <= 0) return;
+          if (pinch || !Number.isFinite(event.scale) || event.scale <= 0) return;
           const anchor = Number.isFinite(event.clientX) && Number.isFinite(event.clientY) ? event : undefined;
           adjust(event.scale / gestureScale, anchor);
           gestureScale = event.scale;
@@ -402,7 +426,7 @@
         const legend = h("div", { class: "graph-legend" },
           [["decision", L("Условие", "Decision")], ["failure", L("Отказ", "Failure")], ["retry", L("Повтор", "Retry")]].map(([kind, title]) =>
             h("span", { class: "legend-item" }, h("span", { class: `legend-mark ${kind}`, "aria-hidden": "true" }), title)));
-        return graphViewer({ id: model.id, title: model.name, caption, geometry: () => ({ width, height: model.height, focusX: width / 2 }),
+        return graphViewer({ id: model.id, title: model.name, caption, geometry: () => ({ width, height: model.height, focusX: positions.get(model.nodes[0].id).x + nodeWidth / 2 }),
           legend, kind: "flow-graph" }, scene, inspector);
       }
 
@@ -560,7 +584,8 @@
           [["PK", L("Первичный", "Primary")], ["FK", L("Внешний", "Foreign")], ["UQ", L("Уникальный", "Unique")]].map(([key, name]) => h("span", { class: "legend-item" }, dbKey(key), name)),
           Object.keys(schemaChanges).filter(state => changes.includes(state)).map(state => h("span", { class: "legend-item" }, changePill(state))),
           changes.length ? h("span", { class: "legend-item erd-context-note" }, L("Бледное — без изменений, для контекста", "Faded — unchanged context")) : null);
-        return graphViewer({ id, kind: "erd", title, caption, legend, geometry: () => ({ width, height }) }, scene, inspector);
+        const first = tables.find(entity => entity.id === entries.get(selected || tables[0].id).tableId);
+        return graphViewer({ id, kind: "erd", title, caption, legend, geometry: () => ({ width, height, focusX: first && first.x + first.width / 2 }) }, scene, inspector);
       }
 
       // The canonical ticket description is read as `## ` section headings, paragraphs, and flat `- ` lists.
@@ -765,7 +790,7 @@
             tab.setAttribute("aria-selected", String(tab === selected));
             tab.tabIndex = tab === selected ? 0 : -1;
           }
-          if (tablist.scrollWidth > tablist.clientWidth) selected.scrollIntoView({ block: "nearest", inline: "nearest" });
+          tablist.scrollLeft = selected.offsetLeft - tablist.offsetLeft - (tablist.clientWidth - selected.offsetWidth) / 2;
           const blockId = target.closest(".block")?.id;
           panel.querySelectorAll(".index a").forEach(anchor => {
             if (anchor.hash === `#${blockId}`) anchor.setAttribute("aria-current", "location");
@@ -791,6 +816,15 @@
           }
           return true;
         }
+
+        // Fades the edge behind which more tabs are hidden.
+        const markHiddenTabs = () => {
+          tablist.classList.toggle("more-start", tablist.scrollLeft > 4);
+          tablist.classList.toggle("more-end", tablist.scrollLeft + tablist.clientWidth < tablist.scrollWidth - 4);
+        };
+        tablist.addEventListener("scroll", markHiddenTabs, { passive: true });
+        const tabSizes = new ResizeObserver(markHiddenTabs);
+        for (const el of [tablist, ...tabs]) tabSizes.observe(el);
 
         for (const button of langButtons) button.addEventListener("click", () => setLanguage(button.dataset.lang));
         themeSwitch.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
