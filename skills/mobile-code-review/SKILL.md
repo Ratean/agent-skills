@@ -2,7 +2,7 @@
 name: mobile-code-review
 description: Review Kotlin Multiplatform and Compose Multiplatform mobile changes for Android and iOS. Use for pull requests, diffs, and mandatory self-review covering correctness, source-set purity, state and lifecycle, coroutines and Flow, Compose behavior, navigation, accessibility, platform parity, persistence, integrations, performance, tests, and specification Definition of Done. For Java or Kotlin backend services use `code-review`.
 metadata:
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Scope
@@ -69,6 +69,8 @@ Review KMP and Compose mobile changes. Remain read-only.
 - Check side effects, recomposition triggers, state hoisting, stable list keys, and expensive work during composition.
 - Verify loading, empty, error, retry, disabled, cancellation, and permission-denied states required by the contract.
 - Check route arguments, results, back behavior, deep links, and duplicate navigation.
+- For every added or changed screen, route, or entry point, search the whole app, not only the diff, for other implementations of the same destination. List the entry points checked and the route each one opens.
+- Flag a second screen, route, or state-holder type for an existing destination as `FIX_REQUIRED`, even when it looks and works correctly. Accept it only when the approved spec records a different user purpose. Report duplicates that predate the change separately, as pre-existing.
 - Check semantics, labels, roles, focus, touch targets, keyboard/insets, safe areas, localization, and supported screen sizes.
 
 ## Platform Parity

@@ -2,7 +2,7 @@
 name: kotlin-multiplatform-development
 description: Write and modify approved Kotlin Multiplatform and Compose Multiplatform production code for Android and iOS. Use for KMP modules, source-set boundaries, shared domain/data/presentation logic, Compose UI, navigation, coroutines and Flow, expect/actual platform adapters, persistence, networking, permissions, and Gradle wiring in mobile projects. For Java or Kotlin backend services use `java-kotlin-development`.
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Scope
@@ -66,6 +66,15 @@ Include evidence, the unresolved decision, viable options, a recommendation when
 - Do not put business logic, file/network/database work, or dependency lookup inside composables.
 - Keep navigation decisions at the approved presentation/navigation boundary.
 - Preserve state intentionally across recomposition, navigation, recreation, and process loss only when the requirement demands it.
+
+## One Destination, One Screen
+
+- Give each product destination (for example, Transactions) one canonical implementation: one route, one screen composable, and one state-holder type. Every entry point (tab, home widget, button, notification, deep link) opens that route.
+- Before creating a screen, search routes, screen composables, and state holders for one that already serves the same user purpose. Reuse or extend it, and name the search result in the completion report.
+- Express entry-point differences, such as a preset filter, selected account, or scroll target, as typed route arguments. Back returns to the caller.
+- A preview block, such as "recent transactions" on Home, may be a separate component. Its "See all" action opens the canonical screen, and both reuse the same row component and data source.
+- Create a separate screen only when the user purpose differs and the approved spec records why. If the spec or design shows two versions of one destination, return `USER_DECISION_REQUIRED`.
+- If duplicates already exist, connect new entry points to the canonical one and report the rest. Merge them only within the approved scope.
 
 ## Coroutines and Flow
 
